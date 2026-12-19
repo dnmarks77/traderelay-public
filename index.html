@@ -1,8 +1,8 @@
 <html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Zip Back helps plumbing and HVAC companies keep up with customer messages, leads, appointments and follow-ups.">
-    <title>Zip Back — Customer communication for plumbing and HVAC companies</title>
+    <meta name="description" content="HollerFast helps plumbing and HVAC companies keep up with customer messages, leads, appointments and follow-ups.">
+    <title>HollerFast — Customer communication for plumbing and HVAC companies</title>
     <style>
       :root {
         --background: #ffffff;
@@ -239,11 +239,11 @@
     <div class="min-h-screen">
       <header class="header">
         <div class="header-inner mx-auto max-w-6xl px-4">
-          <a class="brand" href="#" aria-label="Zip Back home">
+          <a class="brand" href="#" aria-label="HollerFast home">
             <span class="brand-mark" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v5l4 2v11"></path><path d="M18 3v5l-4 2v11"></path><path d="M8 8h8"></path></svg>
             </span>
-            Zip Back
+            HollerFast
           </a>
           <nav aria-label="Main">
             <a href="#features">Features</a>
@@ -263,7 +263,7 @@
             <div>
               <span class="eyebrow"><span class="eyebrow-dot"></span>Early preview · For plumbing and HVAC companies</span>
               <h1>Stay on the tools. <span>Never lose a customer message.</span></h1>
-              <p class="hero-copy">Zip Back is an AI customer communication platform being built for plumbing and HVAC companies — one simple place for conversations, leads, appointments and follow-ups.</p>
+              <p class="hero-copy">HollerFast is an AI customer communication platform being built for plumbing and HVAC companies — one simple place for conversations, leads, appointments and follow-ups.</p>
               <div class="hero-actions">
                 <a class="button button-primary" href="#status">Explore the demo dashboard <span aria-hidden="true">→</span></a>
                 <a class="button button-outline" href="#status">See what's ready</a>
@@ -314,7 +314,7 @@
             <h2 class="section-title">Three steps, from first message to booked job</h2>
             <ol class="steps">
               <li class="step"><span class="step-number">01</span><h3>A customer reaches out</h3><p>By text, website chat, or a call you couldn't pick up.</p></li>
-              <li class="step"><span class="step-number">02</span><h3>Zip Back responds</h3><p>The assistant gathers the details and offers a time that fits your schedule.</p></li>
+              <li class="step"><span class="step-number">02</span><h3>HollerFast responds</h3><p>The assistant gathers the details and offers a time that fits your schedule.</p></li>
               <li class="step"><span class="step-number">03</span><h3>You stay in control</h3><p>Review everything in your dashboard and step in whenever you like.</p></li>
             </ol>
           </div>
@@ -348,7 +348,7 @@
 
       <footer>
         <div class="footer-inner mx-auto max-w-6xl px-4">
-          <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">Z</span>Zip Back</a>
+          <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">H</span>HollerFast</a>
           <p>Early preview. Sample data only — no messages are sent to real customers.</p>
         </div>
       </footer>
@@ -356,7 +356,7 @@
 
     <dialog class="demo-modal" id="demo-modal">
       <div class="modal-header">
-        <div class="brand"><span class="brand-mark" aria-hidden="true">Z</span>Zip Back Demo</div>
+        <div class="brand"><span class="brand-mark" aria-hidden="true">H</span>HollerFast Demo</div>
         <button class="modal-close" type="button" data-close="demo-modal" aria-label="Close demo">×</button>
       </div>
       <div class="dashboard">
@@ -376,7 +376,7 @@
               <button class="button button-sm button-primary" id="simulate-toggle" type="button">＋ Fake incoming text</button>
             </div>
           </div>
-          <div class="profile-bar"><strong id="profile-company">Zip Back</strong><span id="profile-email"></span></div>
+          <div class="profile-bar"><strong id="profile-company">HollerFast</strong><span id="profile-email"></span></div>
           <p class="cloud-save-status" id="cloud-save-status" role="status"></p>
           <details class="demo-tools">
             <summary>Guided demo scenarios &amp; reset</summary>
@@ -487,8 +487,8 @@
           }
         }
       };
-      const rememberedEmailKey = "traderelay.demo.remembered-email";
-      const rememberSessionKey = "traderelay.supabase.remember";
+      const rememberedEmailKey = "hollerfast.demo.remembered-email";
+      const rememberSessionKey = "hollerfast.supabase.remember";
       const supabaseUrl = "https://jdgmcfkuptwrkcevwiyr.supabase.co";
       const supabasePublishableKey = "sb_publishable_0Lfp70krUIXh7DSmgeOfPw_rErSTWad";
       let rememberSession = localStorage.getItem(rememberSessionKey) === "true";
@@ -635,7 +635,7 @@
           .maybeSingle();
         if (error) throw error;
         profile = {
-          company: data?.company || user.user_metadata?.company || "Zip Back",
+          company: data?.company || user.user_metadata?.company || "HollerFast",
           settings: { ...defaultSettings, ...(data?.settings || {}) }
         };
         accountData = normalizeAccountData(data?.data);
@@ -656,7 +656,7 @@
       }
 
       function updateProfileBar() {
-        document.getElementById("profile-company").textContent = profile?.company || "Zip Back";
+        document.getElementById("profile-company").textContent = profile?.company || "HollerFast";
         document.getElementById("profile-email").textContent = activeEmail || "";
       }
 
