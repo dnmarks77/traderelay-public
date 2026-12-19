@@ -268,7 +268,7 @@
                 <a class="button button-primary" href="#status">Explore the demo dashboard <span aria-hidden="true">→</span></a>
                 <a class="button button-outline" href="#status">See what's ready</a>
               </div>
-              <p class="demo-note">              Create a local demo profile, send fake customer texts, and track your stats. No real SMS is sent.</p>
+              <p class="demo-note">Create a secure public demo account, send fake customer texts, and track your stats. No real SMS is sent.</p>
             </div>
             <div class="hero-preview-wrap" aria-label="Sample conversation preview">
               <div class="hero-preview-back" aria-hidden="true"></div>
@@ -325,10 +325,10 @@
             <div>
               <p class="section-kicker">What's ready today</p>
               <h2 class="section-title">An honest look at where we are</h2>
-              <p class="section-intro">Try a local demo profile with fake incoming texts, replies and stats. Real SMS, secure accounts and cloud data are still being connected.</p>
+              <p class="section-intro">Try a secure public demo account with fake incoming texts, replies and stats. Real SMS is not connected yet.</p>
             </div>
             <ul class="status-list">
-              <li class="status-row"><span class="status-icon ready"></span><strong>Dashboard with local demo profile</strong><span class="status-note ready">Ready to explore</span></li>
+              <li class="status-row"><span class="status-icon ready"></span><strong>Dashboard with secure public account</strong><span class="status-note ready">Ready to explore</span></li>
               <li class="status-row"><span class="status-icon ready"></span><strong>Fake texts, replies and stats</strong><span class="status-note ready">Ready to test</span></li>
               <li class="status-row"><span class="status-icon pending"></span><strong>Live SMS texting</strong><span class="status-note">Not connected yet</span></li>
               <li class="status-row"><span class="status-icon pending" id="home-ai-icon"></span><strong>Public AI replies</strong><span class="status-note" id="home-ai-note">Checking public AI…</span></li>
@@ -417,7 +417,7 @@
       </div>
       <form class="auth-body" id="auth-form">
         <h2 id="auth-heading">Welcome back</h2>
-        <p id="auth-copy">Sign into your local demo profile.</p>
+        <p id="auth-copy">Sign in to your public demo account.</p>
         <div class="form-field" id="name-field" hidden="">
           <label for="auth-name">Company name</label>
           <input id="auth-name" type="text" autocomplete="organization" placeholder="Your company">
@@ -735,7 +735,7 @@
               </form>
               <form class="inline-action-form" id="followup-form" hidden>
                 <label>Follow-up date<input id="followup-date" type="date" min="${defaultFollowUpDate()}" value="${defaultFollowUpDate()}" required></label>
-                <span class="demo-tools-description">This only adds a reminder to the local demo.</span>
+                <span class="demo-tools-description">This only adds a reminder to your demo account.</span>
                 <button class="button button-primary" type="submit">Save follow-up</button>
               </form>
               <form class="reply-form" id="reply-form">
@@ -996,7 +996,7 @@
           </div>
           <h3 class="stats-section-title">Recent customer activity</h3>
           <div class="stats-activity">${recent || "<p>No activity yet. Send yourself a fake incoming text to get started.</p>"}</div>
-          <p class="local-note">Sample amounts and activity are for demonstration only. Stats include sample and fake messages stored in this browser.</p>`;
+          <p class="local-note">Sample amounts and activity are for demonstration only. Stats include sample and fake messages saved to your Supabase account.</p>`;
       }
 
       function renderLeads() {
@@ -1128,7 +1128,7 @@
             <label for="settings-area">Service area<input id="settings-area" maxlength="120" value="${escapeHtml(settings.serviceArea)}" placeholder="Cities or ZIP codes"></label>
             <label for="settings-hours">Business hours<input id="settings-hours" maxlength="120" value="${escapeHtml(settings.businessHours)}"></label>
             <label for="settings-tone">AI reply style<select id="settings-tone">${tones.map(tone => `<option ${settings.aiTone === tone ? "selected" : ""}>${tone}</option>`).join("")}</select></label>
-            <p class="demo-tools-description">These local demo settings are included as context when drafting AI replies. Always review a draft before sending.</p>
+            <p class="demo-tools-description">These account settings are included as context when drafting AI replies. Always review a draft before sending.</p>
             <button class="button button-primary" type="submit">Save company setup</button>
             <p id="settings-save-status" class="settings-save-status" role="status"></p>
           </form>`;
