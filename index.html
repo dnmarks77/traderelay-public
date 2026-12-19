@@ -1,7 +1,9 @@
-<html lang="en"><head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="HollerFast helps plumbing and HVAC companies keep up with customer messages, leads, appointments and follow-ups.">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="HollerFast helps plumbing and HVAC companies keep up with customer messages, leads, appointments and follow-ups." />
     <title>HollerFast — Customer communication for plumbing and HVAC companies</title>
     <style>
       :root {
@@ -135,13 +137,14 @@
       footer p { color: var(--muted-foreground); font-size: .875rem; }
       .demo-modal { width: min(960px, calc(100% - 2rem)); max-height: calc(100vh - 2rem); border: 0; border-radius: 1rem; padding: 0; color: var(--foreground); box-shadow: 0 24px 80px rgba(12,38,26,.28); }
       .demo-modal::backdrop { background: rgba(12,38,26,.64); backdrop-filter: blur(4px); }
+      .demo-modal .modal-header { position: sticky; top: 0; z-index: 5; background: var(--card); }
       .modal-header { height: 4rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding: 0 1.25rem; }
       .modal-close { width: 2.25rem; height: 2.25rem; border: 0; border-radius: 999px; background: var(--muted); color: var(--foreground); cursor: pointer; font-size: 1.25rem; }
-      .dashboard { min-height: 560px; display: grid; grid-template-columns: 220px minmax(0,1fr); }
-      .dashboard-nav { border-right: 1px solid var(--border); background: var(--surface); padding: 1rem .75rem; }
+      .dashboard { min-height: 560px; display: grid; grid-template-columns: 220px minmax(0,1fr); background: linear-gradient(to right, var(--surface) 220px, var(--card) 220px); }
+      .dashboard-nav { position: sticky; top: 4rem; align-self: start; background: var(--surface); padding: 1rem .75rem; }
       .dashboard-nav button { width: 100%; display: flex; align-items: center; gap: .65rem; border: 0; border-radius: .55rem; background: transparent; padding: .75rem; color: var(--muted-foreground); cursor: pointer; text-align: left; font-weight: 700; }
       .dashboard-nav button.active { background: var(--accent); color: var(--forest); }
-      .dashboard-main { min-width: 0; padding: 1.25rem; }
+      .dashboard-main { min-width: 0; border-left: 1px solid var(--border); padding: 1.25rem; }
       .dashboard-title { margin-bottom: 1rem; font-size: 1.35rem; }
       .company-switcher { display: flex; gap: .5rem; margin-bottom: 1.25rem; overflow-x: auto; }
       .company-switcher button { border: 1px solid var(--border); border-radius: 999px; background: white; padding: .45rem .75rem; cursor: pointer; white-space: nowrap; }
@@ -199,7 +202,70 @@
       .remember-row input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--primary); }
       .auth-body .button { width: 100%; border: 0; cursor: pointer; }
       .auth-result { display: none; margin-top: .75rem; border-radius: .55rem; background: var(--accent); padding: .75rem; color: var(--forest); font-size: .875rem; }
+      .billing-toggle { display: inline-flex; align-items: center; gap: .35rem; margin-top: 1.5rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); padding: .25rem; }
+      .billing-toggle button { border: 0; border-radius: 999px; background: transparent; padding: .45rem .95rem; color: var(--muted-foreground); font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; transition: .15s ease; }
+      .billing-toggle button.active { background: var(--primary); color: white; }
+      .save-pill { display: inline-block; margin-left: .25rem; border-radius: 999px; background: #e4f2e9; padding: .15rem .45rem; color: var(--success); font-size: .7rem; font-weight: 800; }
+      .billing-toggle button.active .save-pill { background: rgba(255,255,255,.22); color: white; }
+      .pricing-grid { margin-top: 2rem; display: grid; gap: 1rem; }
+      .plan-card { position: relative; display: flex; flex-direction: column; gap: .85rem; border: 1px solid var(--border); border-radius: .85rem; background: var(--card); padding: 2.6rem 1.5rem 1.5rem; box-shadow: 0 8px 24px rgba(24,59,43,.04); }
+      .plan-card.popular { border-color: var(--primary); box-shadow: 0 14px 34px rgba(22,128,91,.14); }
+      .plan-card.current { border-color: var(--forest); background: var(--surface); }
+      .plan-badge { position: absolute; top: .95rem; left: 1.5rem; border-radius: 999px; background: var(--accent); padding: .2rem .6rem; color: var(--forest); font-size: .7rem; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+      .plan-badge.popular { background: var(--primary); color: white; }
+      .plan-card h3 { font-size: 1.2rem; }
+      .plan-price { display: flex; align-items: baseline; gap: .25rem; }
+      .plan-price strong { font-size: 2.25rem; line-height: 1; letter-spacing: -.04em; color: var(--foreground); }
+      .plan-price span { color: var(--muted-foreground); font-size: .875rem; font-weight: 600; }
+      .plan-subnote { color: var(--muted-foreground); font-size: .78rem; margin-top: -.45rem; }
+      .plan-desc { color: var(--muted-foreground); font-size: .875rem; line-height: 1.55; }
+      .plan-features { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; font-size: .85rem; color: var(--foreground); flex: 1; }
+      .plan-features li { display: flex; align-items: flex-start; gap: .5rem; line-height: 1.4; }
+      .plan-features li::before { content: "✓"; color: var(--success); font-weight: 900; flex-shrink: 0; }
+      .plan-card .button { width: 100%; margin-top: .35rem; cursor: pointer; }
+      .profile-bar-meta { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+      .plan-pill { border: 1px solid var(--border); border-radius: 999px; background: var(--accent); padding: .15rem .55rem; color: var(--forest); font-size: .72rem; font-weight: 800; cursor: pointer; font-family: inherit; }
+      .plan-pill.active { border-color: var(--primary); background: var(--primary); color: white; }
+      .billing-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .85rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--surface); padding: 1rem; margin-bottom: 1rem; }
+      .billing-summary h3 { font-size: 1rem; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+      .billing-summary p { margin-top: .25rem; color: var(--muted-foreground); font-size: .82rem; }
+      .billing-status-pill { border-radius: 999px; padding: .15rem .55rem; font-size: .7rem; font-weight: 800; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; background: var(--muted); color: var(--muted-foreground); }
+      .billing-status-pill.active { background: #e4f2e9; color: var(--success); }
+      .billing-status-pill.canceled { background: #fff0ef; color: #9c2c22; }
+      .billing-plans-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: .85rem; }
+      .billing-plans-grid .plan-card { padding: 2.25rem 1.1rem 1.1rem; gap: .6rem; }
+      .billing-plans-grid .plan-badge { top: .7rem; left: 1.1rem; font-size: .65rem; }
+      .billing-plans-grid .plan-price strong { font-size: 1.65rem; }
+      .billing-plans-grid .plan-features { font-size: .78rem; gap: .35rem; }
+      .billing-plans-grid .plan-card .button { white-space: nowrap; padding-inline: .6rem; font-size: .8rem; }
+      .billing-section-grid { display: grid; grid-template-columns: 1fr; gap: .75rem; margin-top: 1rem; }
+      .billing-box { border: 1px solid var(--border); border-radius: .75rem; background: white; padding: 1rem; }
+      .billing-box h3 { font-size: .95rem; margin-bottom: .5rem; }
+      .billing-card-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; border: 1px solid var(--border); border-radius: .55rem; background: var(--surface); padding: .7rem .85rem; }
+      .billing-card-row > div { min-width: 0; }
+      .billing-card-row strong { display: block; font-size: .875rem; }
+      .billing-card-row span { color: var(--muted-foreground); font-size: .76rem; }
+      .billing-actions-row { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; }
+      .billing-actions-row .button { padding-inline: .75rem; font-size: .8rem; white-space: nowrap; }
+      .invoice-list { display: grid; gap: .45rem; }
+      .invoice-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; border-bottom: 1px solid var(--border); padding-bottom: .45rem; font-size: .8rem; }
+      .invoice-row:last-child { border-bottom: 0; padding-bottom: 0; }
+      .invoice-row > div { min-width: 0; }
+      .invoice-row strong { display: block; font-size: .82rem; }
+      .invoice-row span { color: var(--muted-foreground); font-size: .74rem; }
+      .checkout-modal { width: min(460px, calc(100% - 2rem)); max-height: calc(100vh - 2rem); overflow-y: auto; }
+      .checkout-summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--surface); padding: .85rem; margin-bottom: 1rem; }
+      .checkout-summary strong { display: block; font-size: .95rem; }
+      .checkout-summary span { color: var(--muted-foreground); font-size: .78rem; }
+      .checkout-summary .checkout-total { text-align: right; }
+      .checkout-summary .checkout-total strong { color: var(--primary); font-size: 1.25rem; }
+      .checkout-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .6rem; }
+      .checkout-banner { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .85rem; border: 1px dashed var(--primary); border-radius: .55rem; background: #eef7f2; padding: .6rem .75rem; font-size: .78rem; color: var(--forest); }
+      .checkout-banner button { border: 0; background: transparent; color: var(--primary); font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; white-space: nowrap; }
+      .checkout-error { display: none; margin-top: .75rem; border-radius: .55rem; background: #fff0ef; padding: .7rem; color: #9c2c22; font-size: .82rem; }
+      .demo-modal { width: min(1020px, calc(100% - 2rem)); }
       @media (min-width: 640px) {
+        .pricing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .px-4 { padding-inline: 1.5rem; }
         .header-actions { gap: .5rem; }
         .button-sm { padding-inline: 1rem; }
@@ -220,8 +286,9 @@
         .status-grid { grid-template-columns: repeat(2, 1fr); }
       }
       @media (max-width: 700px) {
-        .dashboard { grid-template-columns: 1fr; }
-        .dashboard-nav { display: flex; border-right: 0; border-bottom: 1px solid var(--border); overflow-x: auto; }
+        .dashboard { grid-template-columns: 1fr; background: var(--card); }
+        .dashboard-nav { position: static; display: flex; border-right: 0; border-bottom: 1px solid var(--border); overflow-x: auto; }
+        .dashboard-main { border-left: 0; }
         .dashboard-nav button { width: auto; white-space: nowrap; }
         .demo-scenario-bar { align-items: stretch; flex-direction: column; }
         .inbox-layout { grid-template-columns: 1fr; }
@@ -236,6 +303,9 @@
         .reply-form { flex-wrap: wrap; }
         .reply-form input { flex-basis: 100%; }
         .reply-form .button { flex: 1; }
+        .billing-plans-grid { grid-template-columns: 1fr; }
+        .billing-section-grid { grid-template-columns: 1fr; }
+        .checkout-row { grid-template-columns: 1fr 1fr; }
       }
     </style>
   </head>
@@ -245,13 +315,14 @@
         <div class="header-inner mx-auto max-w-6xl px-4">
           <a class="brand" href="#" aria-label="HollerFast home">
             <span class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v5l4 2v11"></path><path d="M18 3v5l-4 2v11"></path><path d="M8 8h8"></path></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v5l4 2v11"/><path d="M18 3v5l-4 2v11"/><path d="M8 8h8"/></svg>
             </span>
             HollerFast
           </a>
           <nav aria-label="Main">
             <a href="#features">Features</a>
             <a href="#how-it-works">How it works</a>
+            <a href="#pricing">Pricing</a>
             <a href="#status">What's ready</a>
           </nav>
           <div class="header-actions">
@@ -324,16 +395,30 @@
           </div>
         </section>
 
-        <section id="status" class="py-16">
+        <section id="pricing" class="py-16">
+          <div class="mx-auto max-w-6xl px-4">
+            <p class="section-kicker">Pricing</p>
+            <h2 class="section-title">Simple plans that pay for themselves in one job</h2>
+            <p class="section-intro">Transparent monthly pricing built for plumbing and HVAC shops. Checkout in this preview is simulated — no real card is charged.</p>
+            <div class="billing-toggle" role="group" aria-label="Billing interval">
+              <button type="button" class="active" data-landing-interval="monthly">Monthly</button>
+              <button type="button" data-landing-interval="annual">Annual <span class="save-pill">Save 20%</span></button>
+            </div>
+            <div class="pricing-grid" id="landing-pricing-grid"></div>
+          </div>
+        </section>
+
+        <section id="status" class="surface py-16">
           <div class="status-grid mx-auto max-w-6xl px-4">
             <div>
               <p class="section-kicker">What's ready today</p>
               <h2 class="section-title">An honest look at where we are</h2>
-              <p class="section-intro">Try the demo without signing in, with fake incoming texts, replies and stats. Real SMS is not connected yet.</p>
+              <p class="section-intro">Try the demo without signing in, with fake incoming texts, replies, plans and stats. Real SMS and live billing are not connected yet.</p>
             </div>
             <ul class="status-list">
               <li class="status-row"><span class="status-icon ready"></span><strong>Guest demo dashboard</strong><span class="status-note ready">No sign-in required</span></li>
               <li class="status-row"><span class="status-icon ready"></span><strong>Fake texts, replies and stats</strong><span class="status-note ready">Ready to test</span></li>
+              <li class="status-row"><span class="status-icon ready"></span><strong>Plan tiers &amp; demo checkout</strong><span class="status-note ready">Simulated — no charge</span></li>
               <li class="status-row"><span class="status-icon pending"></span><strong>Live SMS texting</strong><span class="status-note">Not connected yet</span></li>
               <li class="status-row"><span class="status-icon pending" id="home-ai-icon"></span><strong>Public AI replies</strong><span class="status-note" id="home-ai-note">Checking public AI…</span></li>
               <li class="status-row"><span class="status-icon ready"></span><strong>Secure accounts and cloud sync</strong><span class="status-note ready">Supabase connected</span></li>
@@ -341,7 +426,7 @@
           </div>
         </section>
 
-        <section class="cta-wrap">
+        <section class="cta-wrap" style="padding-top:4rem">
           <div class="cta mx-auto max-w-6xl">
             <h2>See how your day could look</h2>
             <p>Try fake customer texts and watch your stats update without signing in.</p>
@@ -370,6 +455,7 @@
           <button type="button" data-view="leads">◎ &nbsp; Leads</button>
           <button type="button" data-view="appointments">✓ &nbsp; Appointments</button>
           <button type="button" data-view="followups">◔ &nbsp; Follow-ups</button>
+          <button type="button" data-view="billing">◇ &nbsp; Billing &amp; plans</button>
           <button type="button" data-view="settings">⚙ &nbsp; Company setup</button>
         </aside>
         <main class="dashboard-main">
@@ -379,7 +465,13 @@
               <button class="button button-sm button-outline" id="reset-demo" type="button">Reset demo</button>
             </div>
           </div>
-          <div class="profile-bar"><strong id="profile-company">HollerFast</strong><span id="profile-email"></span></div>
+          <div class="profile-bar">
+            <div class="profile-bar-meta">
+              <strong id="profile-company">HollerFast</strong>
+              <button type="button" class="plan-pill" id="profile-plan-badge" title="Manage demo plan">Trial · Demo</button>
+            </div>
+            <span id="profile-email"></span>
+          </div>
           <p class="cloud-save-status" id="cloud-save-status" role="status"></p>
           <div class="demo-scenario-bar">
             <label for="scenario-select">Demo scenario
@@ -407,17 +499,17 @@
       <form class="auth-body" id="auth-form">
         <h2 id="auth-heading">Welcome back</h2>
         <p id="auth-copy">Sign in to your public demo account.</p>
-        <div class="form-field" id="name-field" hidden="">
+        <div class="form-field" id="name-field" hidden>
           <label for="auth-name">Company name</label>
           <input id="auth-name" type="text" autocomplete="organization" placeholder="Your company">
         </div>
         <div class="form-field">
           <label for="auth-email">Email</label>
-          <input id="auth-email" type="email" autocomplete="email" required="" placeholder="you@example.com">
+          <input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com">
         </div>
         <div class="form-field">
           <label for="auth-password">Password</label>
-          <input id="auth-password" type="password" autocomplete="current-password" minlength="6" required="" placeholder="At least 6 characters">
+          <input id="auth-password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters">
         </div>
         <label class="remember-row" for="remember-me">
           <input id="remember-me" type="checkbox">
@@ -427,6 +519,57 @@
         <div class="auth-result" id="auth-result" role="status"></div>
         <div class="auth-error" id="auth-error" role="alert"></div>
         <div class="local-note">Accounts and demo data are saved securely in Supabase. This demo does not send actual SMS.</div>
+      </form>
+    </dialog>
+
+    <dialog class="auth-modal checkout-modal" id="checkout-modal">
+      <div class="modal-header">
+        <strong id="checkout-title">Demo checkout</strong>
+        <button class="modal-close" type="button" data-close="checkout-modal" aria-label="Close checkout">×</button>
+      </div>
+      <form class="auth-body" id="checkout-form" autocomplete="off">
+        <h2 id="checkout-heading">Activate demo plan</h2>
+        <p id="checkout-copy">Simulated payment — no real charge is ever made. Do not enter a real card number.</p>
+        <div class="checkout-summary">
+          <div>
+            <strong id="checkout-plan-name">Growth</strong>
+            <span id="checkout-plan-cycle">Billed monthly · Demo</span>
+          </div>
+          <div class="checkout-total">
+            <strong id="checkout-plan-total">$249</strong>
+            <span id="checkout-plan-unit">/month</span>
+          </div>
+        </div>
+        <div class="checkout-banner">
+          <span>Use any fake 16-digit test number.</span>
+          <button type="button" id="fill-test-card">Use test Visa (4242)</button>
+        </div>
+        <div class="form-field">
+          <label for="card-name">Name on card</label>
+          <input id="card-name" type="text" required maxlength="60" placeholder="Jordan Lee" autocomplete="off">
+        </div>
+        <div class="form-field">
+          <label for="card-number">Test card number</label>
+          <input id="card-number" type="text" inputmode="numeric" required maxlength="23" placeholder="4242 4242 4242 4242" autocomplete="off">
+        </div>
+        <div class="checkout-row">
+          <div class="form-field">
+            <label for="card-exp">Expiry</label>
+            <input id="card-exp" type="text" inputmode="numeric" required maxlength="5" placeholder="12/29" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label for="card-cvc">CVC</label>
+            <input id="card-cvc" type="text" inputmode="numeric" required maxlength="4" placeholder="123" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label for="card-zip">ZIP</label>
+            <input id="card-zip" type="text" inputmode="numeric" required maxlength="10" placeholder="30301" autocomplete="off">
+          </div>
+        </div>
+        <button class="button button-primary" type="submit" id="checkout-submit">Confirm demo payment</button>
+        <div class="auth-result" id="checkout-result" role="status"></div>
+        <div class="checkout-error" id="checkout-error" role="alert"></div>
+        <div class="local-note">Demo only: only the card brand, last 4 digits, and expiration are kept for display. Full card numbers and CVCs are discarded immediately.</div>
       </form>
     </dialog>
 
@@ -453,6 +596,53 @@
         aiTone: "Friendly and professional"
       };
       const leadStages = ["New", "Contacted", "Qualified", "Quoted", "Booked", "Follow-up", "Closed"];
+      const pricingPlans = [
+        {
+          id: "starter",
+          name: "Starter",
+          monthly: 149,
+          annual: 119,
+          description: "Never miss a call or text. Built for solo plumbers and HVAC techs.",
+          replyLimit: "250 AI auto-replies/mo",
+          features: [
+            "Missed-call text-back",
+            "Shared SMS & web chat inbox",
+            "Up to 250 AI auto-replies / mo",
+            "1 phone number & 1 user seat"
+          ]
+        },
+        {
+          id: "growth",
+          name: "Growth",
+          popular: true,
+          monthly: 249,
+          annual: 199,
+          description: "Instant AI replies trained on your shop, plus lead and follow-up tracking.",
+          replyLimit: "1,000 AI auto-replies/mo",
+          features: [
+            "Everything in Starter",
+            "Custom AI tone, hours & service area",
+            "Up to 1,000 AI auto-replies / mo",
+            "Lead pipeline, bookings & follow-ups",
+            "Up to 3 user seats"
+          ]
+        },
+        {
+          id: "pro",
+          name: "Pro",
+          monthly: 399,
+          annual: 319,
+          description: "Built for multi-truck crews that need dispatch sync and payment links.",
+          replyLimit: "Unlimited AI auto-replies",
+          features: [
+            "Everything in Growth",
+            "Unlimited AI auto-replies",
+            "Multi-truck routing & unlimited seats",
+            "CRM sync (ServiceTitan, Jobber, Housecall Pro)",
+            "Customer deposit & invoice text links"
+          ]
+        }
+      ];
       const scenarios = {
         "plumbing-leak": {
           description: "An urgent sink leak arrives. Mark it priority, draft a safe reply, and book a sample visit.",
@@ -515,8 +705,13 @@
       let activeConversation = 0;
       let currentView = "inbox";
       let inboxQuery = "";
+      let landingInterval = "monthly";
+      let billingInterval = "monthly";
+      let pendingCheckout = null;
+      let checkoutCloseTimer = null;
       const demoModal = document.getElementById("demo-modal");
       const authModal = document.getElementById("auth-modal");
+      const checkoutModal = document.getElementById("checkout-modal");
       const dashboardContent = document.getElementById("dashboard-content");
 
       function escapeHtml(value) {
@@ -529,10 +724,89 @@
         return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
       }
 
+      function defaultBilling() {
+        return {
+          planId: null,
+          interval: "monthly",
+          status: "demo_trial",
+          paymentMethod: null,
+          invoices: [],
+          nextBillingDate: "",
+          updatedAt: ""
+        };
+      }
+
+      function normalizeBilling(raw) {
+        const base = defaultBilling();
+        if (!raw || typeof raw !== "object") return base;
+        const validPlan = pricingPlans.some(plan => plan.id === raw.planId) ? raw.planId : null;
+        const validInterval = raw.interval === "annual" ? "annual" : "monthly";
+        const validStatus = ["demo_trial", "active", "canceled"].includes(raw.status) ? raw.status : "demo_trial";
+        let paymentMethod = null;
+        if (raw.paymentMethod && typeof raw.paymentMethod === "object" && /^\d{4}$/.test(String(raw.paymentMethod.last4 || ""))) {
+          paymentMethod = {
+            brand: String(raw.paymentMethod.brand || "Card").slice(0, 20),
+            last4: String(raw.paymentMethod.last4),
+            exp: String(raw.paymentMethod.exp || "").slice(0, 5),
+            name: String(raw.paymentMethod.name || "").slice(0, 60)
+          };
+        }
+        const invoices = Array.isArray(raw.invoices)
+          ? raw.invoices.slice(0, 20).map(invoice => ({
+              id: String(invoice?.id || createId()),
+              date: String(invoice?.date || ""),
+              planName: String(invoice?.planName || "HollerFast plan"),
+              interval: invoice?.interval === "annual" ? "annual" : "monthly",
+              amount: Number.isFinite(Number(invoice?.amount)) ? Number(invoice.amount) : 0,
+              status: String(invoice?.status || "Demo paid")
+            }))
+          : [];
+        return {
+          planId: validPlan,
+          interval: validInterval,
+          status: validPlan ? validStatus : "demo_trial",
+          paymentMethod,
+          invoices,
+          nextBillingDate: typeof raw.nextBillingDate === "string" ? raw.nextBillingDate : "",
+          updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : ""
+        };
+      }
+
+      function planById(planId) {
+        return pricingPlans.find(plan => plan.id === planId) || null;
+      }
+
+      function planPrice(plan, interval) {
+        return interval === "annual" ? plan.annual : plan.monthly;
+      }
+
+      function billedAmount(plan, interval) {
+        return interval === "annual" ? plan.annual * 12 : plan.monthly;
+      }
+
+      function nextBillingDateISO(interval) {
+        const date = new Date();
+        if (interval === "annual") date.setFullYear(date.getFullYear() + 1);
+        else date.setMonth(date.getMonth() + 1);
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function detectCardBrand(digits) {
+        if (/^4/.test(digits)) return "Visa";
+        if (/^(5[1-5]|2[2-7])/.test(digits)) return "Mastercard";
+        if (/^3[47]/.test(digits)) return "Amex";
+        if (/^6(?:011|5)/.test(digits)) return "Discover";
+        return "Card";
+      }
+
       function cloneSampleData() {
         return {
           conversations: JSON.parse(JSON.stringify(sampleConversations)),
-          appointments: []
+          appointments: [],
+          billing: defaultBilling()
         };
       }
 
@@ -609,6 +883,7 @@
           throw new Error("Saved demo data is invalid. Reset this profile's demo data and try again.");
         }
         if (!Array.isArray(normalized.appointments)) normalized.appointments = [];
+        normalized.billing = normalizeBilling(normalized.billing);
         normalized.conversations.forEach((conversation, index) => {
           if (!Array.isArray(conversation.messages)) {
             throw new Error("A saved conversation is invalid. Reset this profile's demo data and try again.");
@@ -700,6 +975,21 @@
         document.getElementById("profile-company").textContent = profile?.company || "HollerFast";
         document.getElementById("profile-email").textContent = isGuestDemo ? "Guest demo • browser only" : activeEmail || "";
         document.getElementById("signout-button").hidden = isGuestDemo;
+        const badge = document.getElementById("profile-plan-badge");
+        if (badge) {
+          const billing = accountData?.billing || defaultBilling();
+          const plan = planById(billing.planId);
+          if (plan && billing.status === "active") {
+            badge.textContent = `${plan.name} · Demo`;
+            badge.className = "plan-pill active";
+          } else if (plan && billing.status === "canceled") {
+            badge.textContent = `${plan.name} · Canceled`;
+            badge.className = "plan-pill";
+          } else {
+            badge.textContent = "Free demo trial";
+            badge.className = "plan-pill";
+          }
+        }
       }
 
       function renderInbox() {
@@ -715,7 +1005,7 @@
             return searchText.includes(inboxQuery.toLowerCase());
           });
         if (!visibleConversations.length) {
-          dashboardContent.innerHTML = `<div class="inbox-tools"><input id="conversation-search" type="search" aria-label="Search conversations" placeholder="Search name or message…" value="${escapeHtml(inboxQuery)}"><span>0 found</span></div><article class="data-card"><strong>No conversations match</strong><p>Try a different search.</p></article>`;
+          dashboardContent.innerHTML = `<div class="inbox-tools"><input id="conversation-search" type="search" aria-label="Search conversations" placeholder="Search…" value="${escapeHtml(inboxQuery)}"><span>0 found</span></div><article class="data-card"><strong>No conversations match</strong><p>Try a different search.</p></article>`;
           document.getElementById("conversation-search").addEventListener("input", updateInboxSearch);
           return;
         }
@@ -727,7 +1017,7 @@
           <div class="inbox-layout">
             <div class="conversation-list">
               <div class="inbox-tools">
-                <input id="conversation-search" type="search" aria-label="Search conversations" placeholder="Search name or message…" value="${escapeHtml(inboxQuery)}">
+                <input id="conversation-search" type="search" aria-label="Search conversations" placeholder="Search…" value="${escapeHtml(inboxQuery)}">
                 <span>${visibleConversations.length}</span>
               </div>
               ${visibleConversations.map(({ conversation: item, index }) => `
@@ -1107,7 +1397,7 @@
             <label for="settings-area">Service area<input id="settings-area" maxlength="120" value="${escapeHtml(settings.serviceArea)}" placeholder="Cities or ZIP codes"></label>
             <label for="settings-hours">Business hours<input id="settings-hours" maxlength="120" value="${escapeHtml(settings.businessHours)}"></label>
             <label for="settings-tone">AI reply style<select id="settings-tone">${tones.map(tone => `<option ${settings.aiTone === tone ? "selected" : ""}>${tone}</option>`).join("")}</select></label>
-            <p class="demo-tools-description">These account settings are included as context when drafting AI replies. Always review a draft before sending.</p>
+            <p class="demo-tools-description">These account settings guide how HollerFast AI automatically replies to your customers.</p>
             <button class="button button-primary" type="submit">Save company setup</button>
             <p id="settings-save-status" class="settings-save-status" role="status"></p>
           </form>`;
@@ -1132,9 +1422,214 @@
         });
       }
 
+      function renderLandingPricing() {
+        const grid = document.getElementById("landing-pricing-grid");
+        if (!grid) return;
+        document.querySelectorAll("[data-landing-interval]").forEach(button => {
+          button.classList.toggle("active", button.dataset.landingInterval === landingInterval);
+        });
+        grid.innerHTML = pricingPlans.map(plan => {
+          const price = planPrice(plan, landingInterval);
+          const yearlyTotal = billedAmount(plan, "annual");
+          return `
+            <article class="plan-card ${plan.popular ? "popular" : ""}">
+              ${plan.popular ? '<span class="plan-badge popular">Most popular</span>' : ""}
+              <h3>${escapeHtml(plan.name)}</h3>
+              <div class="plan-price"><strong>${formatMoney(price)}</strong><span>/mo</span></div>
+              <p class="plan-subnote">${landingInterval === "annual" ? `${formatMoney(yearlyTotal)} billed yearly (save 20%)` : "Billed monthly · cancel anytime"}</p>
+              <p class="plan-desc">${escapeHtml(plan.description)}</p>
+              <ul class="plan-features">
+                ${plan.features.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+              <button class="button ${plan.popular ? "button-primary" : "button-outline"}" type="button" data-select-landing-plan="${escapeHtml(plan.id)}">Get started with ${escapeHtml(plan.name)}</button>
+            </article>`;
+        }).join("");
+        grid.querySelectorAll("[data-select-landing-plan]").forEach(button => {
+          button.addEventListener("click", async () => {
+            billingInterval = landingInterval;
+            await openDashboard("billing");
+            openCheckoutModal({ mode: "plan", planId: button.dataset.selectLandingPlan, interval: landingInterval });
+          });
+        });
+      }
+
+      function renderBilling() {
+        const billing = normalizeBilling(accountData?.billing);
+        accountData.billing = billing;
+        const activePlan = planById(billing.planId);
+        const statusLabel = billing.status === "active" && activePlan
+          ? "Active · Demo"
+          : billing.status === "canceled" && activePlan
+            ? "Canceled"
+            : "Demo trial";
+        const statusClass = billing.status === "active" && activePlan
+          ? "active"
+          : billing.status === "canceled" && activePlan
+            ? "canceled"
+            : "";
+        const summaryTitle = activePlan
+          ? `${activePlan.name} plan (${billing.interval === "annual" ? "Annual" : "Monthly"})`
+          : "No plan selected yet";
+        const summaryCopy = activePlan && billing.status === "active"
+          ? `${formatMoney(billedAmount(activePlan, billing.interval))}${billing.interval === "annual" ? "/yr" : "/mo"} simulated · Next renewal ${readableDate(billing.nextBillingDate)} · ${activePlan.replyLimit}`
+          : activePlan && billing.status === "canceled"
+            ? `Your simulated ${activePlan.name} subscription is canceled. Pick any plan below to reactivate.`
+            : "Choose a tier below to simulate subscribing. No real card is charged.";
+        const cardHtml = billing.paymentMethod
+          ? `
+            <div class="billing-card-row">
+              <div>
+                <strong>${escapeHtml(billing.paymentMethod.brand)} •••• ${escapeHtml(billing.paymentMethod.last4)}</strong>
+                <span>${escapeHtml(billing.paymentMethod.name || "Demo cardholder")} · Exp ${escapeHtml(billing.paymentMethod.exp || "—")}</span>
+              </div>
+              <span class="billing-status-pill active">Demo card</span>
+            </div>
+            <div class="billing-actions-row">
+              <button class="button button-sm button-outline" type="button" id="update-demo-card">Update card</button>
+              <button class="button button-sm button-outline" type="button" id="remove-demo-card">Remove card</button>
+              ${billing.status === "active" && activePlan ? '<button class="button button-sm button-outline" type="button" id="cancel-demo-plan">Cancel plan</button>' : ""}
+            </div>`
+          : `
+            <p class="demo-tools-description">No demo payment method on file yet. Add a fake test card or choose a plan above.</p>
+            <div class="billing-actions-row">
+              <button class="button button-sm button-outline" type="button" id="update-demo-card">Add test card</button>
+            </div>`;
+        const invoicesHtml = billing.invoices.length
+          ? `<div class="invoice-list">${billing.invoices.map(invoice => `
+              <div class="invoice-row">
+                <div>
+                  <strong>${escapeHtml(invoice.planName)} · ${invoice.interval === "annual" ? "Annual" : "Monthly"}</strong>
+                  <span>${readableDate(invoice.date)} · ${escapeHtml(invoice.status)}</span>
+                </div>
+                <strong>${formatMoney(invoice.amount)}</strong>
+              </div>`).join("")}</div>`
+          : `<p class="demo-tools-description">No demo invoices yet. Activate or switch a plan to generate one.</p>`;
+        const planCardsHtml = pricingPlans.map(plan => {
+          const isCurrent = activePlan?.id === plan.id && billing.status === "active" && billing.interval === billingInterval;
+          const isSamePlanDiffCycle = activePlan?.id === plan.id && billing.status === "active" && billing.interval !== billingInterval;
+          const price = planPrice(plan, billingInterval);
+          const yearlyTotal = billedAmount(plan, "annual");
+          const currentIndex = activePlan ? pricingPlans.findIndex(item => item.id === activePlan.id) : -1;
+          const thisIndex = pricingPlans.findIndex(item => item.id === plan.id);
+          let buttonLabel = `Select ${plan.name}`;
+          if (isCurrent) buttonLabel = "Current plan";
+          else if (isSamePlanDiffCycle) buttonLabel = `Switch to ${billingInterval}`;
+          else if (billing.status === "active" && currentIndex >= 0) {
+            buttonLabel = thisIndex > currentIndex ? `Upgrade to ${plan.name}` : `Switch to ${plan.name}`;
+          }
+          return `
+            <article class="plan-card ${isCurrent ? "current" : plan.popular ? "popular" : ""}">
+              ${isCurrent ? '<span class="plan-badge">Current</span>' : plan.popular ? '<span class="plan-badge popular">Most popular</span>' : ""}
+              <h3>${escapeHtml(plan.name)}</h3>
+              <div class="plan-price"><strong>${formatMoney(price)}</strong><span>/mo</span></div>
+              <p class="plan-subnote">${billingInterval === "annual" ? `${formatMoney(yearlyTotal)}/yr billed annually` : "Billed monthly"}</p>
+              <ul class="plan-features">
+                ${plan.features.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+              <button class="button button-sm ${isCurrent ? "button-outline" : plan.popular ? "button-primary" : "button-outline"}" type="button" data-choose-plan="${escapeHtml(plan.id)}" ${isCurrent ? "disabled" : ""}>${escapeHtml(buttonLabel)}</button>
+            </article>`;
+        }).join("");
+
+        dashboardContent.innerHTML = `
+          <div class="billing-summary">
+            <div>
+              <h3>${escapeHtml(summaryTitle)} <span class="billing-status-pill ${statusClass}">${escapeHtml(statusLabel)}</span></h3>
+              <p>${escapeHtml(summaryCopy)}</p>
+            </div>
+            <div class="billing-toggle" style="margin-top:0" role="group" aria-label="Billing interval">
+              <button type="button" class="${billingInterval === "monthly" ? "active" : ""}" data-billing-interval="monthly">Monthly</button>
+              <button type="button" class="${billingInterval === "annual" ? "active" : ""}" data-billing-interval="annual">Annual <span class="save-pill">-20%</span></button>
+            </div>
+          </div>
+          <div class="billing-plans-grid">${planCardsHtml}</div>
+          <div class="billing-section-grid">
+            <section class="billing-box">
+              <h3>Payment method</h3>
+              ${cardHtml}
+            </section>
+            <section class="billing-box">
+              <h3>Billing history</h3>
+              ${invoicesHtml}
+            </section>
+          </div>
+          <p class="local-note">Demo billing only: payments are simulated and no real charges happen. Only card brand, last 4 digits, and expiry are saved (${isGuestDemo ? "in this browser" : "to your Supabase demo profile"}).</p>`;
+
+        dashboardContent.querySelectorAll("[data-billing-interval]").forEach(button => {
+          button.addEventListener("click", () => {
+            billingInterval = button.dataset.billingInterval;
+            renderBilling();
+          });
+        });
+        dashboardContent.querySelectorAll("[data-choose-plan]").forEach(button => {
+          button.addEventListener("click", () => {
+            openCheckoutModal({ mode: "plan", planId: button.dataset.choosePlan, interval: billingInterval });
+          });
+        });
+        document.getElementById("update-demo-card")?.addEventListener("click", () => {
+          openCheckoutModal({ mode: "card" });
+        });
+        document.getElementById("remove-demo-card")?.addEventListener("click", () => {
+          accountData.billing.paymentMethod = null;
+          accountData.billing.updatedAt = new Date().toISOString();
+          saveData();
+          renderBilling();
+        });
+        document.getElementById("cancel-demo-plan")?.addEventListener("click", () => {
+          accountData.billing.status = "canceled";
+          accountData.billing.nextBillingDate = "";
+          accountData.billing.updatedAt = new Date().toISOString();
+          saveData();
+          updateProfileBar();
+          renderBilling();
+        });
+      }
+
+      function resetCheckoutForm() {
+        if (checkoutCloseTimer) {
+          clearTimeout(checkoutCloseTimer);
+          checkoutCloseTimer = null;
+        }
+        const form = document.getElementById("checkout-form");
+        if (form) form.reset();
+        const error = document.getElementById("checkout-error");
+        const result = document.getElementById("checkout-result");
+        if (error) error.style.display = "none";
+        if (result) result.style.display = "none";
+        const submit = document.getElementById("checkout-submit");
+        if (submit) submit.disabled = false;
+      }
+
+      function openCheckoutModal(options) {
+        pendingCheckout = options;
+        resetCheckoutForm();
+        const summary = document.querySelector(".checkout-summary");
+        if (options.mode === "card") {
+          document.getElementById("checkout-title").textContent = "Demo payment method";
+          document.getElementById("checkout-heading").textContent = "Save a test card";
+          document.getElementById("checkout-copy").textContent = "Add a fake card for the demo. Do not enter a real card number.";
+          document.getElementById("checkout-submit").textContent = "Save test card";
+          summary.hidden = true;
+        } else {
+          const plan = planById(options.planId);
+          if (!plan) return;
+          const interval = options.interval === "annual" ? "annual" : "monthly";
+          const total = billedAmount(plan, interval);
+          document.getElementById("checkout-title").textContent = "Demo checkout";
+          document.getElementById("checkout-heading").textContent = `Activate ${plan.name}`;
+          document.getElementById("checkout-copy").textContent = "Simulated payment — no real money is charged. Do not enter a real card number.";
+          document.getElementById("checkout-plan-name").textContent = `${plan.name} plan`;
+          document.getElementById("checkout-plan-cycle").textContent = interval === "annual" ? `Billed annually (${formatMoney(plan.annual)}/mo) · Demo` : "Billed monthly · Demo";
+          document.getElementById("checkout-plan-total").textContent = formatMoney(total);
+          document.getElementById("checkout-plan-unit").textContent = interval === "annual" ? "/year" : "/month";
+          document.getElementById("checkout-submit").textContent = `Confirm demo payment (${formatMoney(total)})`;
+          summary.hidden = false;
+        }
+        checkoutModal.showModal();
+      }
+
       function renderView(view) {
         currentView = view;
-        const titles = { inbox: "Inbox", stats: "My stats", leads: "Leads", appointments: "Appointments", followups: "Follow-ups", settings: "Company setup" };
+        const titles = { inbox: "Inbox", stats: "My stats", leads: "Leads", appointments: "Appointments", followups: "Follow-ups", billing: "Billing & plans", settings: "Company setup" };
         document.querySelectorAll("[data-view]").forEach(button => button.classList.toggle("active", button.dataset.view === view));
         document.querySelector(".dashboard-heading .dashboard-title").textContent = titles[view] || "Inbox";
         if (view === "inbox") {
@@ -1157,28 +1652,32 @@
           renderFollowups();
           return;
         }
+        if (view === "billing") {
+          renderBilling();
+          return;
+        }
         if (view === "settings") renderSettings();
       }
 
-      async function openDashboard() {
+      async function openDashboard(initialView = "inbox") {
         if (!cloudUserId || !profile) {
           try {
             const restored = await restoreCloudSession();
             if (!restored) {
               startGuestDemo();
               demoModal.showModal();
-              renderView("inbox");
+              renderView(initialView);
               return;
             }
           } catch (reason) {
             startGuestDemo();
             demoModal.showModal();
-            renderView("inbox");
+            renderView(initialView);
             return;
           }
         }
         demoModal.showModal();
-        renderView("inbox");
+        renderView(initialView);
       }
 
       function openAuth(mode) {
@@ -1205,7 +1704,9 @@
         accountData = cloneSampleData();
         activeConversation = 0;
         inboxQuery = "";
+        billingInterval = "monthly";
         saveData();
+        updateProfileBar();
         document.getElementById("scenario-select").value = "plumbing-leak";
         document.querySelector('[data-view="inbox"]').click();
       }
@@ -1253,6 +1754,134 @@
       });
 
       document.getElementById("reset-demo").addEventListener("click", resetDemoData);
+
+      document.getElementById("profile-plan-badge").addEventListener("click", () => {
+        renderView("billing");
+      });
+
+      document.querySelectorAll("[data-landing-interval]").forEach(button => {
+        button.addEventListener("click", () => {
+          landingInterval = button.dataset.landingInterval;
+          renderLandingPricing();
+        });
+      });
+
+      checkoutModal.addEventListener("close", resetCheckoutForm);
+
+      document.getElementById("fill-test-card").addEventListener("click", () => {
+        document.getElementById("card-name").value = profile?.company || "Jordan Lee";
+        document.getElementById("card-number").value = "4242 4242 4242 4242";
+        document.getElementById("card-exp").value = "12/29";
+        document.getElementById("card-cvc").value = "424";
+        document.getElementById("card-zip").value = "30301";
+      });
+
+      document.getElementById("card-number").addEventListener("input", event => {
+        const digits = event.currentTarget.value.replace(/\D/g, "").slice(0, 19);
+        event.currentTarget.value = digits.replace(/(.{4})/g, "$1 ").trim();
+      });
+
+      document.getElementById("card-exp").addEventListener("input", event => {
+        const digits = event.currentTarget.value.replace(/\D/g, "").slice(0, 4);
+        event.currentTarget.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+      });
+
+      document.getElementById("checkout-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const errorEl = document.getElementById("checkout-error");
+        const resultEl = document.getElementById("checkout-result");
+        const submit = document.getElementById("checkout-submit");
+        errorEl.style.display = "none";
+        resultEl.style.display = "none";
+
+        const name = document.getElementById("card-name").value.trim();
+        const digits = document.getElementById("card-number").value.replace(/\D/g, "");
+        const exp = document.getElementById("card-exp").value.trim();
+        const cvc = document.getElementById("card-cvc").value.replace(/\D/g, "");
+        const zip = document.getElementById("card-zip").value.trim();
+
+        if (!name) {
+          errorEl.textContent = "Enter a name for the demo card.";
+          errorEl.style.display = "block";
+          return;
+        }
+        if (digits.length < 12 || digits.length > 19) {
+          errorEl.textContent = "Enter a fake card number between 12 and 19 digits (or click “Use test Visa”).";
+          errorEl.style.display = "block";
+          return;
+        }
+        if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp)) {
+          errorEl.textContent = "Use MM/YY format for the expiry date (for example, 12/29).";
+          errorEl.style.display = "block";
+          return;
+        }
+        if (cvc.length < 3 || cvc.length > 4) {
+          errorEl.textContent = "Enter a 3- or 4-digit test CVC.";
+          errorEl.style.display = "block";
+          return;
+        }
+        if (!zip) {
+          errorEl.textContent = "Enter a ZIP code.";
+          errorEl.style.display = "block";
+          return;
+        }
+
+        // Discard full card number and CVC immediately; retain only display metadata.
+        const paymentMethod = {
+          brand: detectCardBrand(digits),
+          last4: digits.slice(-4),
+          exp,
+          name
+        };
+
+        const checkoutRequest = pendingCheckout;
+        submit.disabled = true;
+        submit.textContent = "Processing demo payment…";
+        await new Promise(resolve => setTimeout(resolve, 450));
+
+        const billing = normalizeBilling(accountData.billing);
+        billing.paymentMethod = paymentMethod;
+        billing.updatedAt = new Date().toISOString();
+
+        if (checkoutRequest?.mode === "plan") {
+          const plan = planById(checkoutRequest.planId);
+          if (plan) {
+            const interval = checkoutRequest.interval === "annual" ? "annual" : "monthly";
+            const amount = billedAmount(plan, interval);
+            billing.planId = plan.id;
+            billing.interval = interval;
+            billing.status = "active";
+            billing.nextBillingDate = nextBillingDateISO(interval);
+            const today = new Date();
+            const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+            billing.invoices.unshift({
+              id: createId(),
+              date: dateStr,
+              planName: plan.name,
+              interval,
+              amount,
+              status: "Demo paid"
+            });
+            billing.invoices = billing.invoices.slice(0, 20);
+          }
+        }
+
+        accountData.billing = billing;
+        await saveData();
+        updateProfileBar();
+        if (currentView === "billing") renderBilling();
+
+        document.getElementById("card-number").value = "";
+        document.getElementById("card-cvc").value = "";
+        resultEl.textContent = checkoutRequest?.mode === "plan"
+          ? "Demo plan activated! No real charge was made."
+          : "Demo test card saved. No real charge was made.";
+        resultEl.style.display = "block";
+        checkoutCloseTimer = setTimeout(() => {
+          checkoutCloseTimer = null;
+          if (checkoutModal.open) checkoutModal.close();
+        }, 700);
+      });
 
       document.getElementById("auth-form").addEventListener("submit", async event => {
         event.preventDefault();
@@ -1325,6 +1954,7 @@
       });
 
       updateProfileBar();
+      renderLandingPricing();
       refreshHomepageAIStatus();
       restoreCloudSession()
         .then(restored => {
@@ -1335,5 +1965,5 @@
           setCloudSaveStatus(message, true);
         });
     </script>
-  
-</body></html>
+  </body>
+</html>
