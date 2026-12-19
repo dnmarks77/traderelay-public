@@ -1,1 +1,1339 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HollerFast helps plumbing and HVAC companies keep up with customer messages, leads, appointments and follow-ups.">
+    <title>HollerFast — Customer communication for plumbing and HVAC companies</title>
+    <style>
+      :root {
+        --background: #ffffff;
+        --foreground: #17211b;
+        --muted: #edf1ed;
+        --muted-foreground: #667169;
+        --border: #dfe6df;
+        --surface: #f6f8f5;
+        --card: #ffffff;
+        --primary: #16805b;
+        --primary-foreground: #ffffff;
+        --forest: #183b2b;
+        --success: #218f65;
+        --accent: #e3eee7;
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--foreground); background: var(--background); }
+      a { color: inherit; text-decoration: none; }
+      .min-h-screen { min-height: 100vh; }
+      .mx-auto { margin-inline: auto; }
+      .max-w-6xl { max-width: 72rem; }
+      .px-4 { padding-inline: 1rem; }
+      .py-16 { padding-block: 4rem; }
+      .header { position: sticky; top: 0; z-index: 30; height: 4rem; display: flex; align-items: center; border-bottom: 1px solid var(--border); background: rgba(255,255,255,.92); backdrop-filter: blur(8px); }
+      .header-inner { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+      .brand { display: flex; align-items: center; gap: .55rem; font-size: 1.1rem; font-weight: 800; letter-spacing: -.02em; }
+      .brand-mark { width: 2.1rem; height: 2.1rem; display: grid; place-items: center; border-radius: .55rem; background: var(--primary); color: white; }
+      .brand-mark svg { width: 1.35rem; height: 1.35rem; }
+      nav { display: none; align-items: center; gap: 2rem; font-size: .875rem; font-weight: 600; color: var(--muted-foreground); }
+      nav a:hover { color: var(--foreground); }
+      .header-actions { display: flex; align-items: center; gap: .25rem; }
+      .button { display: inline-flex; height: 3rem; align-items: center; justify-content: center; gap: .5rem; border-radius: .55rem; border: 1px solid transparent; padding-inline: 1.25rem; font-weight: 700; transition: .18s ease; }
+      .button-sm { height: 2.5rem; padding-inline: .75rem; font-size: .875rem; }
+      .button-primary { background: var(--primary); color: var(--primary-foreground); }
+      .button-primary:hover { background: #126b4a; }
+      .button-outline { border-color: var(--border); background: var(--card); }
+      .button-outline:hover { background: var(--muted); }
+      .hero-section { position: relative; overflow: hidden; background: var(--surface); }
+      .hero-grid { display: grid; gap: 3rem; align-items: center; padding-block: 4rem; }
+      .eyebrow { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); padding: .25rem .75rem; font-size: .75rem; font-weight: 700; }
+      .eyebrow-dot { width: .375rem; height: .375rem; border-radius: 50%; background: var(--success); }
+      h1, h2, h3, p { margin: 0; }
+      h1 { margin-top: 1.25rem; max-width: 48rem; font-size: clamp(2.5rem, 7vw, 4rem); line-height: 1.05; letter-spacing: -.045em; }
+      h1 span { color: var(--primary); }
+      .hero-copy { margin-top: 1.25rem; max-width: 36rem; color: var(--muted-foreground); font-size: 1.125rem; line-height: 1.7; }
+      .hero-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+      .demo-note { margin-top: 1rem; color: var(--muted-foreground); font-size: .875rem; }
+      .hero-preview-wrap { position: relative; }
+      .hero-preview-back { position: absolute; inset: -1rem; z-index: 0; border-radius: 2rem; background: var(--forest); opacity: .95; }
+      .hero-preview { position: relative; z-index: 1; border: 1px solid var(--border); border-radius: 1rem; background: var(--card); padding: 1.25rem; box-shadow: 0 20px 50px rgba(24,59,43,.16); }
+      .preview-head { display: flex; justify-content: space-between; gap: .75rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+      .preview-name { font-size: .875rem; font-weight: 800; }
+      .preview-subject { margin-top: .25rem; color: var(--muted-foreground); font-size: .75rem; }
+      .sample-pill { height: fit-content; border-radius: 999px; background: var(--muted); padding: .25rem .65rem; color: var(--muted-foreground); font-size: .75rem; font-weight: 700; }
+      .messages { display: grid; gap: .75rem; padding-block: 1rem; font-size: .875rem; }
+      .message { max-width: 85%; border-radius: 1rem; padding: .65rem 1rem; line-height: 1.45; }
+      .message-in { border: 1px solid var(--border); border-top-left-radius: .25rem; background: var(--surface); }
+      .message-out { margin-left: auto; border-top-right-radius: .25rem; background: var(--primary); color: white; }
+      .preview-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; border-top: 1px solid var(--border); padding-top: 1rem; text-align: center; }
+      .preview-stat { border-radius: .55rem; background: #f1f4f1; padding: .75rem .25rem; }
+      .preview-stat strong { display: block; color: var(--primary); font-size: 1.5rem; }
+      .preview-stat span { display: block; margin-top: .15rem; color: var(--muted-foreground); font-size: .75rem; }
+      section { scroll-margin-top: 5rem; }
+      .section-kicker { color: var(--primary); font-size: .875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+      .section-title { margin-top: .5rem; max-width: 48rem; font-size: clamp(1.875rem, 4vw, 2.5rem); line-height: 1.12; letter-spacing: -.035em; }
+      .section-intro { margin-top: .75rem; max-width: 42rem; color: var(--muted-foreground); font-size: 1.125rem; line-height: 1.6; }
+      .feature-grid { margin-top: 2.5rem; display: grid; gap: 1rem; }
+      .feature-card { border: 1px solid var(--border); border-radius: .75rem; background: var(--card); padding: 1.5rem; box-shadow: 0 8px 24px rgba(24,59,43,.04); }
+      .feature-icon { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: .55rem; background: var(--accent); color: var(--forest); }
+      .feature-icon svg { width: 1.25rem; height: 1.25rem; }
+      .feature-card h3 { margin-top: 1rem; font-size: 1.125rem; }
+      .feature-card p { margin-top: .5rem; color: var(--muted-foreground); font-size: .875rem; line-height: 1.7; }
+      .surface { background: var(--surface); }
+      .steps { margin: 2.5rem 0 0; padding: 0; display: grid; gap: 1rem; list-style: none; }
+      .step { border: 1px solid var(--border); border-radius: .75rem; background: var(--card); padding: 1.5rem; }
+      .step-number { color: rgba(22,128,91,.28); font-size: 2.5rem; line-height: 1; font-weight: 900; }
+      .step h3 { margin-top: .75rem; font-size: 1.125rem; }
+      .step p { margin-top: .5rem; color: var(--muted-foreground); font-size: .875rem; line-height: 1.7; }
+      .status-grid { display: grid; gap: 2.5rem; align-items: center; }
+      .status-list { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; }
+      .status-row { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .75rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--card); padding: 1rem; box-shadow: 0 8px 24px rgba(24,59,43,.04); }
+      .status-row strong { font-size: .875rem; }
+      .status-icon { width: 1.25rem; height: 1.25rem; border-radius: 50%; }
+      .status-icon.ready { background: var(--success); box-shadow: inset 0 0 0 5px var(--success); position: relative; }
+      .status-icon.ready::after { content: "✓"; position: absolute; inset: -1px 0 0; color: white; text-align: center; font-size: .75rem; line-height: 1.25rem; font-weight: 900; }
+      .status-icon.pending { border: 2px dashed var(--muted-foreground); }
+      .status-note { font-size: .75rem; color: var(--muted-foreground); }
+      .status-note.ready { color: var(--success); font-weight: 700; }
+      .profile-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1.25rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--surface); padding: .65rem .8rem; }
+      .profile-bar span { color: var(--muted-foreground); font-size: .8rem; }
+      .cloud-save-status { min-height: 1.2rem; margin: -.85rem 0 1rem; color: var(--success); font-size: .78rem; }
+      .cloud-save-status.error { color: #9c2c22; }
+      .demo-tools { margin: 0 0 1rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--surface); padding: .75rem; }
+      .demo-tools summary { cursor: pointer; font-size: .85rem; font-weight: 800; }
+      .demo-tools-body { display: grid; gap: .65rem; margin-top: .75rem; }
+      .demo-tools-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+      .demo-tools-description { color: var(--muted-foreground); font-size: .8rem; }
+      .dashboard-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
+      .dashboard-heading-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
+      .dashboard-heading .dashboard-title { margin: 0; }
+      .demo-scenario-bar { display: flex; align-items: end; gap: .65rem; margin-bottom: 1rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--surface); padding: .75rem; }
+      .demo-scenario-bar label { display: grid; flex: 1; gap: .3rem; color: var(--muted-foreground); font-size: .75rem; font-weight: 700; }
+      .demo-scenario-bar select { min-width: 0; width: 100%; border: 1px solid var(--border); border-radius: .5rem; background: white; padding: .6rem; font: inherit; font-size: .85rem; }
+      .fake-text-form { display: grid; grid-template-columns: minmax(120px, .7fr) minmax(0, 1.5fr) minmax(110px, .7fr) auto; gap: .5rem; margin-bottom: .85rem; border: 1px dashed var(--border); border-radius: .7rem; background: var(--surface); padding: .75rem; }
+      .fake-text-form[hidden] { display: none; }
+      .fake-text-form input { min-width: 0; border: 1px solid var(--border); border-radius: .5rem; padding: .65rem; font: inherit; }
+      .fake-text-form .button { height: auto; min-height: 2.5rem; }
+      .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
+      .stats-card { border: 1px solid var(--border); border-radius: .75rem; background: white; padding: 1rem; }
+      .stats-card strong { display: block; color: var(--primary); font-size: 1.65rem; }
+      .stats-card span { display: block; margin-top: .2rem; color: var(--muted-foreground); font-size: .8rem; }
+      .stats-section-title { margin: 1.25rem 0 .65rem; font-size: 1rem; }
+      .stats-activity { border: 1px solid var(--border); border-radius: .75rem; overflow: hidden; }
+      .stats-activity p { padding: .75rem 1rem; border-bottom: 1px solid var(--border); font-size: .85rem; }
+      .stats-activity p:last-child { border-bottom: 0; }
+      .local-note { margin-top: .8rem; border-radius: .55rem; background: var(--accent); padding: .75rem; color: var(--forest); font-size: .8rem; line-height: 1.5; }
+      .auth-error { display: none; margin-top: .75rem; border-radius: .55rem; background: #fff0ef; padding: .75rem; color: #9c2c22; font-size: .875rem; }
+      .ai-status { padding: .5rem .75rem; color: var(--muted-foreground); font-size: .78rem; line-height: 1.45; }
+      .ai-status.error { color: #9c2c22; }
+      .ai-status.ready { color: var(--success); }
+      .cta-wrap { padding: 0 1rem 4rem; }
+      .cta { border-radius: 1.5rem; background: var(--forest); padding: 3.5rem 1.5rem; text-align: center; color: white; box-shadow: 0 20px 50px rgba(24,59,43,.16); }
+      .cta h2 { max-width: 42rem; margin-inline: auto; font-size: clamp(1.875rem, 4vw, 2.5rem); }
+      .cta p { max-width: 36rem; margin: .75rem auto 0; color: rgba(255,255,255,.8); font-size: 1.125rem; }
+      .cta .button { margin-top: 2rem; background: var(--background); color: var(--primary); }
+      footer { border-top: 1px solid var(--border); }
+      .footer-inner { min-height: 6.5rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem; }
+      footer p { color: var(--muted-foreground); font-size: .875rem; }
+      .demo-modal { width: min(960px, calc(100% - 2rem)); max-height: calc(100vh - 2rem); border: 0; border-radius: 1rem; padding: 0; color: var(--foreground); box-shadow: 0 24px 80px rgba(12,38,26,.28); }
+      .demo-modal::backdrop { background: rgba(12,38,26,.64); backdrop-filter: blur(4px); }
+      .modal-header { height: 4rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding: 0 1.25rem; }
+      .modal-close { width: 2.25rem; height: 2.25rem; border: 0; border-radius: 999px; background: var(--muted); color: var(--foreground); cursor: pointer; font-size: 1.25rem; }
+      .dashboard { min-height: 560px; display: grid; grid-template-columns: 220px minmax(0,1fr); }
+      .dashboard-nav { border-right: 1px solid var(--border); background: var(--surface); padding: 1rem .75rem; }
+      .dashboard-nav button { width: 100%; display: flex; align-items: center; gap: .65rem; border: 0; border-radius: .55rem; background: transparent; padding: .75rem; color: var(--muted-foreground); cursor: pointer; text-align: left; font-weight: 700; }
+      .dashboard-nav button.active { background: var(--accent); color: var(--forest); }
+      .dashboard-main { min-width: 0; padding: 1.25rem; }
+      .dashboard-title { margin-bottom: 1rem; font-size: 1.35rem; }
+      .company-switcher { display: flex; gap: .5rem; margin-bottom: 1.25rem; overflow-x: auto; }
+      .company-switcher button { border: 1px solid var(--border); border-radius: 999px; background: white; padding: .45rem .75rem; cursor: pointer; white-space: nowrap; }
+      .company-switcher button.active { border-color: var(--primary); background: var(--accent); color: var(--primary); font-weight: 800; }
+      .inbox-layout { display: grid; grid-template-columns: 220px minmax(0,1fr); min-height: 410px; border: 1px solid var(--border); border-radius: .75rem; overflow: hidden; }
+      .conversation-list { max-height: 480px; overflow-y: auto; border-right: 1px solid var(--border); }
+      .conversation { width: 100%; border: 0; border-bottom: 1px solid var(--border); background: white; padding: .85rem; cursor: pointer; text-align: left; }
+      .conversation.active { background: var(--accent); }
+      .conversation strong, .conversation span { display: block; }
+      .conversation strong { font-size: .875rem; }
+      .conversation span { margin-top: .25rem; color: var(--muted-foreground); font-size: .75rem; }
+      .conversation.unread strong { color: var(--primary); }
+      .conversation-badges { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+      .conversation-badges span { display: inline-block; margin: 0; border-radius: 999px; background: var(--muted); padding: .15rem .45rem; color: var(--muted-foreground); font-size: .65rem; font-weight: 800; }
+      .conversation-badges .unread-badge { background: #e4f2e9; color: var(--success); }
+      .conversation-badges .priority-badge { background: #fff1d9; color: #885400; }
+      .inbox-tools { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .65rem; border-bottom: 1px solid var(--border); }
+      .inbox-tools input { min-width: 0; width: 100%; border: 1px solid var(--border); border-radius: .5rem; padding: .55rem .65rem; font: inherit; font-size: .8rem; }
+      .thread-header { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; border-bottom: 1px solid var(--border); padding: .8rem 1rem; }
+      .thread-header h3 { font-size: .95rem; }
+      .thread-header p { margin-top: .2rem; color: var(--muted-foreground); font-size: .75rem; }
+      .thread-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
+      .thread-actions .button { height: 2.2rem; padding-inline: .65rem; font-size: .75rem; }
+      .thread-stage { border: 1px solid var(--border); border-radius: .45rem; padding: .45rem; font: inherit; font-size: .75rem; }
+      .inline-action-form { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)) auto; align-items: end; gap: .5rem; border-top: 1px solid var(--border); padding: .75rem; }
+      .inline-action-form[hidden] { display: none; }
+      .inline-action-form label, .settings-form label, .demo-tools label { display: grid; gap: .3rem; color: var(--muted-foreground); font-size: .75rem; font-weight: 700; }
+      .inline-action-form input, .settings-form input, .settings-form textarea, .settings-form select, .demo-tools select, .lead-card select { min-width: 0; width: 100%; border: 1px solid var(--border); border-radius: .5rem; background: white; padding: .6rem; color: var(--foreground); font: inherit; font-size: .85rem; }
+      .inline-action-form .button { height: 2.5rem; padding-inline: .75rem; }
+      .lead-list, .appointment-list, .followup-list { display: grid; gap: .65rem; }
+      .lead-card, .appointment-card, .followup-card { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .75rem; border: 1px solid var(--border); border-radius: .7rem; background: white; padding: .85rem; }
+      .lead-card h3, .appointment-card h3, .followup-card h3 { font-size: .9rem; }
+      .lead-card p, .appointment-card p, .followup-card p { margin-top: .25rem; color: var(--muted-foreground); font-size: .78rem; }
+      .lead-controls { display: grid; justify-items: end; gap: .35rem; }
+      .settings-form { display: grid; gap: .85rem; max-width: 620px; border: 1px solid var(--border); border-radius: .75rem; background: white; padding: 1rem; }
+      .settings-form textarea { min-height: 5rem; resize: vertical; }
+      .settings-form .button { justify-self: start; border: 0; cursor: pointer; }
+      .settings-save-status { min-height: 1.2rem; color: var(--success); font-size: .8rem; }
+      .conversation-pane { display: flex; flex-direction: column; min-width: 0; }
+      .conversation-messages { flex: 1; display: flex; flex-direction: column; gap: .65rem; padding: 1rem; }
+      .reply-form { display: flex; gap: .5rem; border-top: 1px solid var(--border); padding: .75rem; }
+      .reply-form input, .form-field input { min-width: 0; width: 100%; border: 1px solid var(--border); border-radius: .55rem; padding: .75rem; font: inherit; }
+      .data-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
+      .data-card { border: 1px solid var(--border); border-radius: .75rem; background: white; padding: 1rem; }
+      .data-card strong { display: block; font-size: 1.25rem; color: var(--primary); }
+      .data-card p { margin-top: .25rem; color: var(--muted-foreground); font-size: .875rem; }
+      .auth-modal { width: min(430px, calc(100% - 2rem)); border: 0; border-radius: 1rem; padding: 0; color: var(--foreground); box-shadow: 0 24px 80px rgba(12,38,26,.28); }
+      .auth-modal::backdrop { background: rgba(12,38,26,.64); backdrop-filter: blur(4px); }
+      .auth-body { padding: 1.25rem; }
+      .auth-body h2 { margin-bottom: .35rem; }
+      .auth-body > p { margin-bottom: 1.25rem; color: var(--muted-foreground); }
+      .form-field { display: grid; gap: .35rem; margin-bottom: .85rem; }
+      .form-field label { font-size: .875rem; font-weight: 700; }
+      .remember-row { display: flex; align-items: center; gap: .55rem; margin: .15rem 0 1rem; font-size: .875rem; font-weight: 600; }
+      .remember-row input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--primary); }
+      .auth-body .button { width: 100%; border: 0; cursor: pointer; }
+      .auth-result { display: none; margin-top: .75rem; border-radius: .55rem; background: var(--accent); padding: .75rem; color: var(--forest); font-size: .875rem; }
+      @media (min-width: 640px) {
+        .px-4 { padding-inline: 1.5rem; }
+        .header-actions { gap: .5rem; }
+        .button-sm { padding-inline: 1rem; }
+        .hero-grid { padding-block: 6rem; }
+        .hero-preview-back { inset: -1.5rem; }
+        .feature-grid { grid-template-columns: repeat(2, 1fr); }
+        .cta-wrap { padding-inline: 1.5rem; padding-bottom: 6rem; }
+        .cta { padding-block: 5rem; }
+        .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+      }
+      @media (min-width: 768px) {
+        nav { display: flex; }
+      }
+      @media (min-width: 1024px) {
+        .hero-grid { grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); }
+        .feature-grid { grid-template-columns: repeat(3, 1fr); }
+        .steps { grid-template-columns: repeat(3, 1fr); }
+        .status-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 700px) {
+        .dashboard { grid-template-columns: 1fr; }
+        .dashboard-nav { display: flex; border-right: 0; border-bottom: 1px solid var(--border); overflow-x: auto; }
+        .dashboard-nav button { width: auto; white-space: nowrap; }
+        .demo-scenario-bar { align-items: stretch; flex-direction: column; }
+        .inbox-layout { grid-template-columns: 1fr; }
+        .conversation-list { display: flex; border-right: 0; border-bottom: 1px solid var(--border); overflow-x: auto; }
+        .conversation { min-width: 150px; }
+        .fake-text-form { grid-template-columns: 1fr; }
+        .inline-action-form { grid-template-columns: 1fr; }
+        .thread-header { flex-direction: column; }
+        .thread-actions { justify-content: flex-start; }
+        .lead-card, .appointment-card, .followup-card { grid-template-columns: 1fr; }
+        .lead-controls { justify-items: start; }
+        .reply-form { flex-wrap: wrap; }
+        .reply-form input { flex-basis: 100%; }
+        .reply-form .button { flex: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="min-h-screen">
+      <header class="header">
+        <div class="header-inner mx-auto max-w-6xl px-4">
+          <a class="brand" href="#" aria-label="HollerFast home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v5l4 2v11"></path><path d="M18 3v5l-4 2v11"></path><path d="M8 8h8"></path></svg>
+            </span>
+            HollerFast
+          </a>
+          <nav aria-label="Main">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#status">What's ready</a>
+          </nav>
+          <div class="header-actions">
+            <button class="button button-sm" type="button" data-auth="login">Log in</button>
+            <button class="button button-sm button-primary" type="button" data-auth="signup">Sign up</button>
+          </div>
+        </div>
+      </header>
 
+      <main>
+        <section class="hero-section">
+          <div class="hero-grid mx-auto max-w-6xl px-4">
+            <div>
+              <span class="eyebrow"><span class="eyebrow-dot"></span>Early preview · For plumbing and HVAC companies</span>
+              <h1>Stay on the tools. <span>Never lose a customer message.</span></h1>
+              <p class="hero-copy">HollerFast is an AI customer communication platform being built for plumbing and HVAC companies — one simple place for conversations, leads, appointments and follow-ups.</p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="#status">Explore the demo dashboard <span aria-hidden="true">→</span></a>
+                <a class="button button-outline" href="#status">See what's ready</a>
+              </div>
+              <p class="demo-note">Try the demo without signing in, send fake customer texts, and track your stats. No real SMS is sent.</p>
+            </div>
+            <div class="hero-preview-wrap" aria-label="Sample conversation preview">
+              <div class="hero-preview-back" aria-hidden="true"></div>
+              <div class="hero-preview">
+                <div class="preview-head">
+                  <div><p class="preview-name">Maria Delgado</p><p class="preview-subject">Water leaking under kitchen sink</p></div>
+                  <span class="sample-pill">Sample</span>
+                </div>
+                <div class="messages">
+                  <p class="message message-in">There's water pooling under my kitchen sink. Can someone come today?</p>
+                  <p class="message message-out">Sorry to hear that, Maria. Turn the small valve under the sink clockwise to slow it down. We have an opening today between 1:00 and 3:00 PM.</p>
+                  <p class="message message-in">Yes please, hold it for me.</p>
+                </div>
+                <div class="preview-stats">
+                  <div class="preview-stat"><strong>2</strong><span>Waiting for reply</span></div>
+                  <div class="preview-stat"><strong>3</strong><span>Visits today</span></div>
+                  <div class="preview-stat"><strong>2</strong><span>New leads</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="features" class="py-16">
+          <div class="mx-auto max-w-6xl px-4">
+            <p class="section-kicker">Features</p>
+            <h2 class="section-title">Made for busy owners, not office software experts</h2>
+            <p class="section-intro">Big text, plain words and only the screens you need.</p>
+            <div class="feature-grid">
+              <article class="feature-card"><div class="feature-icon">▤</div><h3>One inbox for every customer</h3><p>Texts, website chats and missed calls are designed to land in a single, easy-to-read list.</p></article>
+              <article class="feature-card"><div class="feature-icon">AI</div><h3>An assistant that knows the trade</h3><p>Built to answer common questions about leaks, no-heat calls and tune-ups, then hand off to you.</p></article>
+              <article class="feature-card"><div class="feature-icon">◎</div><h3>Leads you can act on</h3><p>See who needs a quote, what the job is, and roughly what it's worth — at a glance.</p></article>
+              <article class="feature-card"><div class="feature-icon">✓</div><h3>Appointments in plain view</h3><p>Today's visits, who's going, and where. No calendar training needed.</p></article>
+              <article class="feature-card"><div class="feature-icon">◔</div><h3>Follow-ups that don't get forgotten</h3><p>Quote check-ins, reminders and review requests lined up by due date.</p></article>
+              <article class="feature-card"><div class="feature-icon">◆</div><h3>Private to your company</h3><p>Designed so each contractor company only ever sees its own customers and jobs.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section id="how-it-works" class="surface py-16">
+          <div class="mx-auto max-w-6xl px-4">
+            <p class="section-kicker">How it works</p>
+            <h2 class="section-title">Three steps, from first message to booked job</h2>
+            <ol class="steps">
+              <li class="step"><span class="step-number">01</span><h3>A customer reaches out</h3><p>By text, website chat, or a call you couldn't pick up.</p></li>
+              <li class="step"><span class="step-number">02</span><h3>HollerFast responds</h3><p>The assistant gathers the details and offers a time that fits your schedule.</p></li>
+              <li class="step"><span class="step-number">03</span><h3>You stay in control</h3><p>Review everything in your dashboard and step in whenever you like.</p></li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="status" class="py-16">
+          <div class="status-grid mx-auto max-w-6xl px-4">
+            <div>
+              <p class="section-kicker">What's ready today</p>
+              <h2 class="section-title">An honest look at where we are</h2>
+              <p class="section-intro">Try the demo without signing in, with fake incoming texts, replies and stats. Real SMS is not connected yet.</p>
+            </div>
+            <ul class="status-list">
+              <li class="status-row"><span class="status-icon ready"></span><strong>Guest demo dashboard</strong><span class="status-note ready">No sign-in required</span></li>
+              <li class="status-row"><span class="status-icon ready"></span><strong>Fake texts, replies and stats</strong><span class="status-note ready">Ready to test</span></li>
+              <li class="status-row"><span class="status-icon pending"></span><strong>Live SMS texting</strong><span class="status-note">Not connected yet</span></li>
+              <li class="status-row"><span class="status-icon pending" id="home-ai-icon"></span><strong>Public AI replies</strong><span class="status-note" id="home-ai-note">Checking public AI…</span></li>
+              <li class="status-row"><span class="status-icon ready"></span><strong>Secure accounts and cloud sync</strong><span class="status-note ready">Supabase connected</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cta-wrap">
+          <div class="cta mx-auto max-w-6xl">
+            <h2>See how your day could look</h2>
+            <p>Try fake customer texts and watch your stats update without signing in.</p>
+            <a class="button" href="#status">Explore the demo dashboard <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div class="footer-inner mx-auto max-w-6xl px-4">
+          <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">H</span>HollerFast</a>
+          <p>Early preview. Sample data only — no messages are sent to real customers.</p>
+        </div>
+      </footer>
+    </div>
+
+    <dialog class="demo-modal" id="demo-modal">
+      <div class="modal-header">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">H</span>HollerFast Demo</div>
+        <button class="modal-close" type="button" data-close="demo-modal" aria-label="Close demo">×</button>
+      </div>
+      <div class="dashboard">
+        <aside class="dashboard-nav" aria-label="Demo sections">
+          <button class="active" type="button" data-view="inbox">▤ &nbsp; Inbox</button>
+          <button type="button" data-view="stats">▥ &nbsp; My stats</button>
+          <button type="button" data-view="leads">◎ &nbsp; Leads</button>
+          <button type="button" data-view="appointments">✓ &nbsp; Appointments</button>
+          <button type="button" data-view="followups">◔ &nbsp; Follow-ups</button>
+          <button type="button" data-view="settings">⚙ &nbsp; Company setup</button>
+        </aside>
+        <main class="dashboard-main">
+          <div class="dashboard-heading">
+            <h2 class="dashboard-title" id="dashboard-title">Inbox</h2>
+            <div class="dashboard-heading-actions">
+              <button class="button button-sm button-outline" id="reset-demo" type="button">Reset demo</button>
+            </div>
+          </div>
+          <div class="profile-bar"><strong id="profile-company">HollerFast</strong><span id="profile-email"></span></div>
+          <p class="cloud-save-status" id="cloud-save-status" role="status"></p>
+          <div class="demo-scenario-bar">
+            <label for="scenario-select">Demo scenario
+              <select id="scenario-select">
+                <option value="plumbing-leak">Urgent plumbing leak</option>
+                <option value="hvac-no-heat">After-hours no-heat call</option>
+                <option value="quote-followup">Quote request and follow-up</option>
+              </select>
+            </label>
+            <button class="button button-sm button-primary" id="load-scenario" type="button">Load scenario</button>
+          </div>
+          <div id="dashboard-content"></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:.75rem">
+            <button class="button button-sm button-outline" id="signout-button" type="button">Sign out</button>
+          </div>
+        </main>
+      </div>
+    </dialog>
+
+    <dialog class="auth-modal" id="auth-modal">
+      <div class="modal-header">
+        <strong id="auth-title">Log in</strong>
+        <button class="modal-close" type="button" data-close="auth-modal" aria-label="Close">×</button>
+      </div>
+      <form class="auth-body" id="auth-form">
+        <h2 id="auth-heading">Welcome back</h2>
+        <p id="auth-copy">Sign in to your public demo account.</p>
+        <div class="form-field" id="name-field" hidden="">
+          <label for="auth-name">Company name</label>
+          <input id="auth-name" type="text" autocomplete="organization" placeholder="Your company">
+        </div>
+        <div class="form-field">
+          <label for="auth-email">Email</label>
+          <input id="auth-email" type="email" autocomplete="email" required="" placeholder="you@example.com">
+        </div>
+        <div class="form-field">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" autocomplete="current-password" minlength="6" required="" placeholder="At least 6 characters">
+        </div>
+        <label class="remember-row" for="remember-me">
+          <input id="remember-me" type="checkbox">
+          Remember me on this device
+        </label>
+        <button class="button button-primary" type="submit" id="auth-submit">Log in</button>
+        <div class="auth-result" id="auth-result" role="status"></div>
+        <div class="auth-error" id="auth-error" role="alert"></div>
+        <div class="local-note">Accounts and demo data are saved securely in Supabase. This demo does not send actual SMS.</div>
+      </form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      const sampleConversations = [
+        { id: "sample-maria", name: "Maria Delgado", subject: "Water leak", stage: "Qualified", unread: false, priority: true, estimatedValue: 425, followUp: "", messages: [
+          ["in", "There's water pooling under my kitchen sink. Can someone come today?"],
+          ["out", "We have an opening today between 1:00 and 3:00 PM."],
+          ["in", "Yes please, hold it for me."]
+        ]},
+        { id: "sample-james", name: "James Walker", subject: "No heat", stage: "Contacted", unread: false, priority: false, estimatedValue: 650, followUp: "", messages: [
+          ["in", "The house is cold and the furnace will not start."],
+          ["out", "I can add you to today's diagnostic schedule."]
+        ]},
+        { id: "sample-aisha", name: "Aisha Chen", subject: "Bathroom quote", stage: "New", unread: true, priority: false, estimatedValue: 1200, followUp: "", messages: [
+          ["in", "Can I get a quote for replacing the shower valve?"]
+        ]}
+      ];
+      const defaultSettings = {
+        services: "Plumbing, HVAC, drain cleaning, repairs, maintenance",
+        serviceArea: "Your local service area",
+        businessHours: "Monday–Friday, 8:00 AM–5:00 PM",
+        aiTone: "Friendly and professional"
+      };
+      const leadStages = ["New", "Contacted", "Qualified", "Quoted", "Booked", "Follow-up", "Closed"];
+      const scenarios = {
+        "plumbing-leak": {
+          description: "An urgent sink leak arrives. Mark it priority, draft a safe reply, and book a sample visit.",
+          conversation: {
+            name: "Jordan Lee", subject: "Kitchen sink leak", stage: "New", unread: true, priority: true, estimatedValue: 425,
+            messages: [["in", "Water is leaking under my kitchen sink. Can someone come today?"]]
+          }
+        },
+        "hvac-no-heat": {
+          description: "An after-hours no-heat lead arrives. Review the AI draft, set its stage, and schedule a follow-up.",
+          conversation: {
+            name: "Riley Morgan", subject: "Furnace stopped working", stage: "Qualified", unread: true, priority: true, estimatedValue: 700,
+            messages: [["in", "Our furnace stopped working tonight and the house is getting cold. Are you open?"]]
+          }
+        },
+        "quote-followup": {
+          description: "A customer asks about a water-heater quote. Move it to Quoted and schedule a follow-up.",
+          conversation: {
+            name: "Sam Patel", subject: "Water heater quote", stage: "Quoted", unread: true, priority: false, estimatedValue: 2400,
+            messages: [["in", "Could you send me an estimate to replace my water heater?"]]
+          }
+        }
+      };
+      const rememberedEmailKey = "hollerfast.demo.remembered-email";
+      const rememberSessionKey = "hollerfast.supabase.remember";
+      const guestDataKey = "hollerfast.guest.data";
+      const supabaseUrl = "https://jdgmcfkuptwrkcevwiyr.supabase.co";
+      const supabasePublishableKey = "sb_publishable_0Lfp70krUIXh7DSmgeOfPw_rErSTWad";
+      const aiApiUrl = "https://hollerfast-ai.dylonmarks.workers.dev";
+      let rememberSession = localStorage.getItem(rememberSessionKey) === "true";
+      const supabaseStorage = {
+        getItem(key) {
+          return (rememberSession ? localStorage : sessionStorage).getItem(key);
+        },
+        setItem(key, value) {
+          const activeStorage = rememberSession ? localStorage : sessionStorage;
+          const otherStorage = rememberSession ? sessionStorage : localStorage;
+          activeStorage.setItem(key, value);
+          otherStorage.removeItem(key);
+        },
+        removeItem(key) {
+          localStorage.removeItem(key);
+          sessionStorage.removeItem(key);
+        }
+      };
+      const supabaseClient = window.supabase.createClient(supabaseUrl, supabasePublishableKey, {
+        auth: {
+          storage: supabaseStorage,
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true
+        }
+      });
+      let activeEmail = null;
+      let cloudUserId = null;
+      let profile = null;
+      let accountData = null;
+      let isGuestDemo = false;
+      let cloudSaveQueue = Promise.resolve();
+      let activeConversation = 0;
+      let currentView = "inbox";
+      let inboxQuery = "";
+      const demoModal = document.getElementById("demo-modal");
+      const authModal = document.getElementById("auth-modal");
+      const dashboardContent = document.getElementById("dashboard-content");
+
+      function escapeHtml(value) {
+        const span = document.createElement("span");
+        span.textContent = value;
+        return span.innerHTML.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function createId() {
+        return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      }
+
+      function cloneSampleData() {
+        return {
+          conversations: JSON.parse(JSON.stringify(sampleConversations)),
+          appointments: []
+        };
+      }
+
+      function formatMoney(value) {
+        return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value || 0);
+      }
+
+      function stageOptions(selectedStage) {
+        return leadStages.map(stage => `<option value="${stage}" ${stage === selectedStage ? "selected" : ""}>${stage}</option>`).join("");
+      }
+
+      function defaultFollowUpDate() {
+        const date = new Date();
+        date.setDate(date.getDate() + 1);
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function readableDate(date) {
+        if (!date) return "No date set";
+        const parsed = new Date(`${date}T00:00:00`);
+        return Number.isNaN(parsed.getTime()) ? escapeHtml(date) : parsed.toLocaleDateString();
+      }
+
+      function setCloudSaveStatus(message, isError = false) {
+        const status = document.getElementById("cloud-save-status");
+        if (!status) return;
+        status.textContent = message;
+        status.classList.toggle("error", isError);
+      }
+
+      function saveData() {
+        if (isGuestDemo && profile && accountData) {
+          localStorage.setItem(guestDataKey, JSON.stringify({
+            company: profile.company,
+            settings: profile.settings,
+            data: accountData
+          }));
+          setCloudSaveStatus("Saved in this browser.");
+          return Promise.resolve(true);
+        }
+        if (!cloudUserId || !profile || !accountData) return Promise.resolve();
+        const snapshot = {
+          user_id: cloudUserId,
+          company: profile.company,
+          settings: profile.settings,
+          data: accountData,
+          updated_at: new Date().toISOString()
+        };
+        setCloudSaveStatus("Saving to Supabase…");
+        const savePromise = cloudSaveQueue.then(async () => {
+          const { error } = await supabaseClient
+            .from("traderelay_profiles")
+            .upsert(snapshot, { onConflict: "user_id" });
+          if (error) throw error;
+          setCloudSaveStatus("Saved securely to Supabase.");
+          return true;
+        });
+        cloudSaveQueue = savePromise.catch(() => {});
+        return savePromise.catch(reason => {
+          const message = reason instanceof Error ? reason.message : String(reason);
+          setCloudSaveStatus(`Cloud save failed: ${message}`, true);
+          return false;
+        });
+      }
+
+      function normalizeAccountData(savedData) {
+        const normalized = savedData && typeof savedData === "object"
+          ? JSON.parse(JSON.stringify(savedData))
+          : cloneSampleData();
+        if (!Array.isArray(normalized.conversations)) {
+          throw new Error("Saved demo data is invalid. Reset this profile's demo data and try again.");
+        }
+        if (!Array.isArray(normalized.appointments)) normalized.appointments = [];
+        normalized.conversations.forEach((conversation, index) => {
+          if (!Array.isArray(conversation.messages)) {
+            throw new Error("A saved conversation is invalid. Reset this profile's demo data and try again.");
+          }
+          if (!conversation.id) conversation.id = `migrated-${index}-${createId()}`;
+          if (!leadStages.includes(conversation.stage)) {
+            conversation.stage = conversation.messages.some(([direction]) => direction === "out") ? "Contacted" : "New";
+          }
+          if (typeof conversation.unread !== "boolean") conversation.unread = false;
+          conversation.priority = Boolean(conversation.priority);
+          conversation.estimatedValue = Number.isFinite(Number(conversation.estimatedValue)) ? Number(conversation.estimatedValue) : 0;
+          if (typeof conversation.followUp !== "string") conversation.followUp = "";
+        });
+        return normalized;
+      }
+
+      async function loadCloudProfile(user) {
+        if (!user) throw new Error("No signed-in account was found.");
+        isGuestDemo = false;
+        cloudUserId = user.id;
+        activeEmail = user.email || "";
+        const { data, error } = await supabaseClient
+          .from("traderelay_profiles")
+          .select("company,settings,data")
+          .eq("user_id", user.id)
+          .maybeSingle();
+        if (error) throw error;
+        profile = {
+          company: data?.company || user.user_metadata?.company || "HollerFast",
+          settings: { ...defaultSettings, ...(data?.settings || {}) }
+        };
+        accountData = normalizeAccountData(data?.data);
+        activeConversation = 0;
+        inboxQuery = "";
+        updateProfileBar();
+        if (!data) await saveData();
+      }
+
+      async function restoreCloudSession() {
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        if (data.session?.user) {
+          await loadCloudProfile(data.session.user);
+          return true;
+        }
+        return false;
+      }
+
+      function startGuestDemo() {
+        isGuestDemo = true;
+        cloudUserId = null;
+        activeEmail = "Guest demo";
+        profile = {
+          company: "HollerFast",
+          settings: { ...defaultSettings }
+        };
+        let saved = null;
+        try {
+          saved = JSON.parse(localStorage.getItem(guestDataKey) || "null");
+        } catch {
+          localStorage.removeItem(guestDataKey);
+        }
+        if (saved && typeof saved === "object") {
+          profile.company = saved.company || profile.company;
+          profile.settings = { ...defaultSettings, ...(saved.settings || {}) };
+        }
+        accountData = normalizeAccountData(saved?.data);
+        activeConversation = 0;
+        inboxQuery = "";
+        updateProfileBar();
+        setCloudSaveStatus("Guest demo • saved in this browser.");
+      }
+
+      async function publicAIHeaders() {
+        if (isGuestDemo) {
+          return { "Content-Type": "application/json" };
+        }
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        const token = data.session?.access_token;
+        if (!token) throw new Error("Sign in to use the public AI responder.");
+        return {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
+        };
+      }
+
+      function updateProfileBar() {
+        document.getElementById("profile-company").textContent = profile?.company || "HollerFast";
+        document.getElementById("profile-email").textContent = isGuestDemo ? "Guest demo • browser only" : activeEmail || "";
+        document.getElementById("signout-button").hidden = isGuestDemo;
+      }
+
+      function renderInbox() {
+        const conversations = accountData?.conversations || [];
+        if (!conversations.length) {
+          dashboardContent.innerHTML = `<article class="data-card"><strong>No texts yet</strong><p>Choose “Fake incoming text” to add your first sample customer message.</p></article>`;
+          return;
+        }
+        const visibleConversations = conversations
+          .map((conversation, index) => ({ conversation, index }))
+          .filter(({ conversation }) => {
+            const searchText = `${conversation.name} ${conversation.subject} ${conversation.messages.map(([, text]) => text).join(" ")}`.toLowerCase();
+            return searchText.includes(inboxQuery.toLowerCase());
+          });
+        if (!visibleConversations.length) {
+          dashboardContent.innerHTML = `<div class="inbox-tools"><input id="conversation-search" type="search" aria-label="Search conversations" placeholder="Search name or message…" value="${escapeHtml(inboxQuery)}"><span>0 found</span></div><article class="data-card"><strong>No conversations match</strong><p>Try a different search.</p></article>`;
+          document.getElementById("conversation-search").addEventListener("input", updateInboxSearch);
+          return;
+        }
+        if (!visibleConversations.some(({ index }) => index === activeConversation)) {
+          activeConversation = visibleConversations[0].index;
+        }
+        const conversation = conversations[activeConversation];
+        dashboardContent.innerHTML = `
+          <div class="inbox-layout">
+            <div class="conversation-list">
+              <div class="inbox-tools">
+                <input id="conversation-search" type="search" aria-label="Search conversations" placeholder="Search name or message…" value="${escapeHtml(inboxQuery)}">
+                <span>${visibleConversations.length}</span>
+              </div>
+              ${visibleConversations.map(({ conversation: item, index }) => `
+                <button class="conversation ${index === activeConversation ? "active" : ""} ${item.unread ? "unread" : ""}" type="button" data-conversation="${index}">
+                  <strong>${escapeHtml(item.name)}</strong><span>${escapeHtml(item.subject)}</span>
+                  <span class="conversation-badges">
+                    ${item.unread ? '<span class="unread-badge">Unread</span>' : ""}
+                    ${item.priority ? '<span class="priority-badge">Priority</span>' : ""}
+                    <span>${escapeHtml(item.stage)}</span>
+                  </span>
+                </button>`).join("")}
+            </div>
+            <div class="conversation-pane">
+              <div class="thread-header">
+                <div>
+                  <h3>${escapeHtml(conversation.name)}</h3>
+                  <p>${escapeHtml(conversation.subject)} · Est. ${formatMoney(conversation.estimatedValue)}</p>
+                </div>
+                <div class="thread-actions">
+                  <select class="thread-stage" id="thread-stage" aria-label="Lead stage">${stageOptions(conversation.stage)}</select>
+                  <button class="button button-outline" id="priority-toggle" type="button">${conversation.priority ? "★ Priority" : "☆ Mark priority"}</button>
+                </div>
+              </div>
+              <div class="conversation-messages" id="conversation-messages">
+                ${conversation.messages.map(([direction, text]) => `<p class="message message-${direction}">${escapeHtml(text)}</p>`).join("")}
+              </div>
+              <form class="reply-form" id="customer-message-form">
+                <input aria-label="Customer message" maxlength="500" required placeholder="Type as the customer…">
+                <button class="button button-primary" type="submit">Send as customer</button>
+                <button class="button button-sm button-outline" id="generate-customer-message" type="button">Generate customer message</button>
+              </form>
+              <p class="ai-status" id="ai-status" aria-live="polite">Checking public AI…</p>
+            </div>
+          </div>`;
+
+        document.querySelectorAll("[data-conversation]").forEach(button => {
+          button.addEventListener("click", () => {
+            activeConversation = Number(button.dataset.conversation);
+            conversations[activeConversation].unread = false;
+            saveData();
+            renderInbox();
+          });
+        });
+        document.getElementById("conversation-search").addEventListener("input", updateInboxSearch);
+
+        document.getElementById("thread-stage").addEventListener("change", event => {
+          conversation.stage = event.currentTarget.value;
+          saveData();
+          renderInbox();
+        });
+        document.getElementById("priority-toggle").addEventListener("click", () => {
+          conversation.priority = !conversation.priority;
+          saveData();
+          renderInbox();
+        });
+        document.getElementById("customer-message-form").addEventListener("submit", async event => {
+          event.preventDefault();
+          const input = event.currentTarget.querySelector("input");
+          const text = input.value.trim();
+          if (!text) return;
+          await sendCustomerMessage(conversation, text);
+        });
+
+        document.getElementById("generate-customer-message").addEventListener("click", async () => {
+          await generateCustomerMessage(conversation);
+        });
+        refreshAIStatus();
+      }
+
+      async function requestPublicAI(payload) {
+        const availability = await fetch(`${aiApiUrl}/api/ai-status`);
+        const aiStatus = await availability.json();
+        if (!availability.ok || !aiStatus.available) {
+          throw new Error(aiStatus.message || "Public AI is unavailable.");
+        }
+        const response = await fetch(`${aiApiUrl}/api/ai-reply`, {
+          method: "POST",
+          headers: await publicAIHeaders(),
+          body: JSON.stringify({
+            demo: isGuestDemo,
+            ...payload
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not generate a public AI reply.");
+        if (typeof result.reply !== "string" || !result.reply.trim()) {
+          throw new Error("The public AI returned an empty reply. Try again.");
+        }
+        return result.reply.trim();
+      }
+
+      async function requestBusinessReply(conversation) {
+        let lastIncoming = -1;
+        conversation.messages.forEach(([direction], index) => {
+          if (direction === "in") lastIncoming = index;
+        });
+        if (lastIncoming < 0) throw new Error("This conversation has no customer message to respond to.");
+        const messages = conversation.messages.slice(0, lastIncoming + 1).slice(-8).map(([direction, text]) => ({
+          role: direction === "in" ? "user" : "assistant",
+          content: text
+        }));
+        return requestPublicAI({
+          messages,
+          business: {
+            company: profile.company,
+            services: profile.settings.services,
+            serviceArea: profile.settings.serviceArea,
+            businessHours: profile.settings.businessHours,
+            aiTone: profile.settings.aiTone
+          }
+        });
+      }
+
+      async function requestCustomerReply(conversation) {
+        const conversationHistory = conversation.messages.slice(-8).map(([direction, text]) => ({
+          speaker: direction === "in" ? "customer" : "company",
+          text
+        }));
+        return requestPublicAI({
+          mode: "customer",
+          conversation: conversationHistory,
+          business: {
+            company: profile.company,
+            services: profile.settings.services,
+            serviceArea: profile.settings.serviceArea,
+            businessHours: profile.settings.businessHours,
+            aiTone: profile.settings.aiTone
+          }
+        });
+      }
+
+      async function sendCustomerMessage(conversation, text) {
+        const status = document.getElementById("ai-status");
+        const form = document.getElementById("customer-message-form");
+        form?.querySelectorAll("input, button").forEach(control => control.disabled = true);
+        status.className = "ai-status";
+        status.textContent = "Customer message added. HollerFast AI is responding…";
+        conversation.messages.push(["in", text]);
+        conversation.unread = false;
+        if (conversation.stage === "New") conversation.stage = "Contacted";
+        saveData();
+        try {
+          const reply = await requestBusinessReply(conversation);
+          conversation.messages.push(["out", reply]);
+          saveData();
+          renderInbox();
+          const updatedStatus = document.getElementById("ai-status");
+          updatedStatus.className = "ai-status ready";
+          updatedStatus.textContent = "HollerFast AI replied automatically.";
+        } catch (reason) {
+          saveData();
+          renderInbox();
+          const updatedStatus = document.getElementById("ai-status");
+          updatedStatus.className = "ai-status error";
+          updatedStatus.textContent = reason instanceof Error ? reason.message : "Could not generate an automatic AI reply.";
+        }
+      }
+
+      async function generateCustomerMessage(conversation) {
+        const button = document.getElementById("generate-customer-message");
+        const status = document.getElementById("ai-status");
+        button.disabled = true;
+        status.className = "ai-status";
+        status.textContent = "Generating a customer message…";
+        try {
+          const text = await requestCustomerReply(conversation);
+          await sendCustomerMessage(conversation, text);
+        } catch (reason) {
+          status.className = "ai-status error";
+          status.textContent = reason instanceof Error ? reason.message : "Could not generate a customer message.";
+          button.disabled = false;
+        }
+      }
+
+      function updateInboxSearch(event) {
+        const input = event.currentTarget;
+        inboxQuery = input.value;
+        const position = input.selectionStart;
+        renderInbox();
+        const updatedInput = document.getElementById("conversation-search");
+        updatedInput.focus();
+        updatedInput.setSelectionRange(position, position);
+      }
+
+      async function refreshAIStatus() {
+        const status = document.getElementById("ai-status");
+        if (!status) return;
+        try {
+          const response = await fetch(`${aiApiUrl}/api/ai-status`);
+          const result = await response.json();
+          status.className = result.available ? "ai-status ready" : "ai-status";
+          status.textContent = result.message || "Public AI status unavailable.";
+        } catch {
+          status.className = "ai-status error";
+          status.textContent = "Public AI service unavailable.";
+        }
+      }
+
+      async function refreshHomepageAIStatus() {
+        const icon = document.getElementById("home-ai-icon");
+        const note = document.getElementById("home-ai-note");
+        try {
+          const response = await fetch(`${aiApiUrl}/api/ai-status`);
+          const result = await response.json();
+          if (!response.ok) throw new Error("Could not check public AI status.");
+          icon.className = `status-icon ${result.available ? "ready" : "pending"}`;
+          note.className = result.available ? "status-note ready" : "status-note";
+          note.textContent = result.available
+            ? "Ready for public AI"
+            : result.status === "model_missing"
+              ? "Download the model to enable"
+              : "Install Ollama to enable";
+        } catch {
+          icon.className = "status-icon pending";
+          note.className = "status-note";
+          note.textContent = "Could not check public AI";
+        }
+      }
+
+      function renderStats() {
+        const conversations = accountData.conversations;
+        const messages = conversations.flatMap(conversation => conversation.messages);
+        const received = messages.filter(([direction]) => direction === "in").length;
+        const sent = messages.filter(([direction]) => direction === "out").length;
+        const repliedThreads = conversations.filter(conversation => conversation.messages.some(([direction]) => direction === "out")).length;
+        const replyRate = received ? Math.round((repliedThreads / conversations.length) * 100) : 0;
+        const scheduled = accountData.appointments.filter(appointment => appointment.status === "Scheduled").length;
+        const priority = conversations.filter(conversation => conversation.priority).length;
+        const pipelineValue = conversations
+          .filter(conversation => !["Booked", "Closed"].includes(conversation.stage))
+          .reduce((total, conversation) => total + conversation.estimatedValue, 0);
+        const recent = conversations.slice().reverse().slice(0, 5).map(conversation => {
+          const lastMessage = conversation.messages[conversation.messages.length - 1];
+          return `<p><strong>${escapeHtml(conversation.name)}</strong> — ${lastMessage?.[0] === "in" ? "waiting for your reply" : "you replied"} · ${escapeHtml(conversation.subject)}</p>`;
+        }).join("");
+        dashboardContent.innerHTML = `
+          <div class="stats-grid">
+            <article class="stats-card"><strong>${received}</strong><span>Incoming texts</span></article>
+            <article class="stats-card"><strong>${sent}</strong><span>Replies sent</span></article>
+            <article class="stats-card"><strong>${conversations.length}</strong><span>Customer threads</span></article>
+            <article class="stats-card"><strong>${replyRate}%</strong><span>Threads with a reply</span></article>
+            <article class="stats-card"><strong>${scheduled}</strong><span>Upcoming sample visits</span></article>
+            <article class="stats-card"><strong>${priority}</strong><span>Priority leads</span></article>
+            <article class="stats-card"><strong>${formatMoney(pipelineValue)}</strong><span>Open estimated pipeline</span></article>
+          </div>
+          <h3 class="stats-section-title">Recent customer activity</h3>
+          <div class="stats-activity">${recent || "<p>No activity yet. Send yourself a fake incoming text to get started.</p>"}</div>
+          <p class="local-note">Sample amounts and activity are for demonstration only. Stats include sample and fake messages saved to your Supabase account.</p>`;
+      }
+
+      function renderLeads() {
+        const conversations = accountData.conversations;
+        const openLeads = conversations.filter(conversation => !["Booked", "Closed"].includes(conversation.stage));
+        const quoted = conversations.filter(conversation => conversation.stage === "Quoted").length;
+        const booked = conversations.filter(conversation => conversation.stage === "Booked").length;
+        const pipelineValue = openLeads.reduce((total, conversation) => total + conversation.estimatedValue, 0);
+        const leadCards = conversations.length
+          ? conversations.map(conversation => `
+            <article class="lead-card">
+              <div>
+                <h3>${escapeHtml(conversation.name)} · ${escapeHtml(conversation.subject)}</h3>
+                <p>Estimated job value: ${formatMoney(conversation.estimatedValue)}${conversation.followUp ? ` · Follow-up ${readableDate(conversation.followUp)}` : ""}</p>
+              </div>
+              <div class="lead-controls">
+                <label>Stage<select aria-label="Stage for ${escapeHtml(conversation.name)}" data-lead-stage="${escapeHtml(conversation.id)}">${stageOptions(conversation.stage)}</select></label>
+                <button class="button button-sm button-outline" type="button" data-open-conversation="${escapeHtml(conversation.id)}">Open inbox</button>
+              </div>
+            </article>`).join("")
+          : `<article class="data-card"><strong>No leads yet</strong><p>Load a guided scenario or simulate an incoming text.</p></article>`;
+        dashboardContent.innerHTML = `
+          <div class="stats-grid">
+            <article class="stats-card"><strong>${openLeads.length}</strong><span>Open leads</span></article>
+            <article class="stats-card"><strong>${quoted}</strong><span>Quotes sent</span></article>
+            <article class="stats-card"><strong>${booked}</strong><span>Sample jobs booked</span></article>
+            <article class="stats-card"><strong>${formatMoney(pipelineValue)}</strong><span>Estimated open pipeline</span></article>
+          </div>
+          <h3 class="stats-section-title">Lead pipeline <span class="demo-tools-description">· demo values</span></h3>
+          <div class="lead-list">${leadCards}</div>`;
+        document.querySelectorAll("[data-lead-stage]").forEach(select => {
+          select.addEventListener("change", () => {
+            const conversation = conversations.find(item => item.id === select.dataset.leadStage);
+            if (!conversation) return;
+            conversation.stage = select.value;
+            saveData();
+            renderLeads();
+          });
+        });
+        document.querySelectorAll("[data-open-conversation]").forEach(button => {
+          button.addEventListener("click", () => {
+            activeConversation = conversations.findIndex(item => item.id === button.dataset.openConversation);
+            document.querySelector('[data-view="inbox"]').click();
+          });
+        });
+      }
+
+      function renderAppointments() {
+        const appointments = accountData.appointments;
+        const cards = appointments.length
+          ? appointments.slice().sort((left, right) => `${left.date} ${left.time}`.localeCompare(`${right.date} ${right.time}`)).map(appointment => `
+            <article class="appointment-card">
+              <div>
+                <h3>${escapeHtml(appointment.customer)} · ${escapeHtml(appointment.service)}</h3>
+                <p>${readableDate(appointment.date)} at ${escapeHtml(appointment.time)} · ${escapeHtml(appointment.status)}</p>
+              </div>
+              ${appointment.status === "Scheduled"
+                ? `<div class="demo-tools-actions"><button class="button button-sm button-outline" type="button" data-complete-appointment="${escapeHtml(appointment.id)}">Mark complete</button><button class="button button-sm button-outline" type="button" data-cancel-appointment="${escapeHtml(appointment.id)}">Cancel</button></div>`
+                : ""}
+            </article>`).join("")
+          : `<article class="data-card"><strong>No sample visits booked</strong><p>Open a conversation and choose “Book sample visit” to add one.</p></article>`;
+        dashboardContent.innerHTML = `
+          <div class="stats-grid"><article class="stats-card"><strong>${appointments.filter(appointment => appointment.status === "Scheduled").length}</strong><span>Upcoming sample visits</span></article><article class="stats-card"><strong>${appointments.filter(appointment => appointment.status === "Completed").length}</strong><span>Completed sample visits</span></article></div>
+          <h3 class="stats-section-title">Appointment list</h3><div class="appointment-list">${cards}</div>
+          <p class="local-note">These are demo appointments only; no calendar or customer is contacted.</p>`;
+        document.querySelectorAll("[data-complete-appointment]").forEach(button => {
+          button.addEventListener("click", () => {
+            const appointment = appointments.find(item => item.id === button.dataset.completeAppointment);
+            if (!appointment) return;
+            appointment.status = "Completed";
+            saveData();
+            renderAppointments();
+          });
+        });
+        document.querySelectorAll("[data-cancel-appointment]").forEach(button => {
+          button.addEventListener("click", () => {
+            const cancelled = appointments.find(item => item.id === button.dataset.cancelAppointment);
+            accountData.appointments = appointments.filter(item => item.id !== button.dataset.cancelAppointment);
+            const conversation = accountData.conversations.find(item => item.id === cancelled?.conversationId);
+            const hasScheduledVisit = accountData.appointments.some(item => item.conversationId === cancelled?.conversationId && item.status === "Scheduled");
+            if (conversation && conversation.stage === "Booked" && !hasScheduledVisit) conversation.stage = "Qualified";
+            saveData();
+            renderAppointments();
+          });
+        });
+      }
+
+      function renderFollowups() {
+        const due = accountData.conversations.filter(conversation => conversation.followUp);
+        const cards = due.length
+          ? due.slice().sort((left, right) => left.followUp.localeCompare(right.followUp)).map(conversation => `
+            <article class="followup-card">
+              <div>
+                <h3>${escapeHtml(conversation.name)} · ${escapeHtml(conversation.subject)}</h3>
+                <p>Follow up ${readableDate(conversation.followUp)} · ${escapeHtml(conversation.stage)}</p>
+              </div>
+              <div class="demo-tools-actions">
+                <button class="button button-sm button-outline" type="button" data-open-conversation="${escapeHtml(conversation.id)}">Open inbox</button>
+                <button class="button button-sm button-outline" type="button" data-complete-followup="${escapeHtml(conversation.id)}">Mark done</button>
+              </div>
+            </article>`).join("")
+          : `<article class="data-card"><strong>No follow-ups scheduled</strong><p>Open a conversation and choose “Schedule follow-up”.</p></article>`;
+        dashboardContent.innerHTML = `<div class="stats-grid"><article class="stats-card"><strong>${due.length}</strong><span>Scheduled follow-ups</span></article></div><h3 class="stats-section-title">Follow-up queue</h3><div class="followup-list">${cards}</div>`;
+        document.querySelectorAll("[data-complete-followup]").forEach(button => {
+          button.addEventListener("click", () => {
+            const conversation = accountData.conversations.find(item => item.id === button.dataset.completeFollowup);
+            if (!conversation) return;
+            conversation.followUp = "";
+            if (conversation.stage === "Follow-up") conversation.stage = "Contacted";
+            saveData();
+            renderFollowups();
+          });
+        });
+        document.querySelectorAll("[data-open-conversation]").forEach(button => {
+          button.addEventListener("click", () => {
+            activeConversation = accountData.conversations.findIndex(item => item.id === button.dataset.openConversation);
+            document.querySelector('[data-view="inbox"]').click();
+          });
+        });
+      }
+
+      function renderSettings() {
+        const settings = profile.settings || defaultSettings;
+        const tones = ["Friendly and professional", "Warm and reassuring", "Short and direct"];
+        dashboardContent.innerHTML = `
+          <form class="settings-form" id="company-settings-form">
+            <label for="settings-company">Company name<input id="settings-company" required maxlength="80" value="${escapeHtml(profile.company || "")}"></label>
+            <label for="settings-services">Services offered<textarea id="settings-services" maxlength="300" placeholder="Repairs, maintenance, installation…">${escapeHtml(settings.services)}</textarea></label>
+            <label for="settings-area">Service area<input id="settings-area" maxlength="120" value="${escapeHtml(settings.serviceArea)}" placeholder="Cities or ZIP codes"></label>
+            <label for="settings-hours">Business hours<input id="settings-hours" maxlength="120" value="${escapeHtml(settings.businessHours)}"></label>
+            <label for="settings-tone">AI reply style<select id="settings-tone">${tones.map(tone => `<option ${settings.aiTone === tone ? "selected" : ""}>${tone}</option>`).join("")}</select></label>
+            <p class="demo-tools-description">These account settings are included as context when drafting AI replies. Always review a draft before sending.</p>
+            <button class="button button-primary" type="submit">Save company setup</button>
+            <p id="settings-save-status" class="settings-save-status" role="status"></p>
+          </form>`;
+        document.getElementById("company-settings-form").addEventListener("submit", async event => {
+          event.preventDefault();
+          const saveStatus = document.getElementById("settings-save-status");
+          try {
+            profile.company = document.getElementById("settings-company").value.trim();
+            profile.settings = {
+              services: document.getElementById("settings-services").value.trim(),
+              serviceArea: document.getElementById("settings-area").value.trim(),
+              businessHours: document.getElementById("settings-hours").value.trim(),
+              aiTone: document.getElementById("settings-tone").value
+            };
+            updateProfileBar();
+            const saved = await saveData();
+            if (!saved) throw new Error("The cloud save did not complete.");
+            saveStatus.textContent = "Saved securely to Supabase.";
+          } catch (reason) {
+            saveStatus.textContent = reason instanceof Error ? `Could not save: ${reason.message}` : "Could not save these settings.";
+          }
+        });
+      }
+
+      function renderView(view) {
+        currentView = view;
+        const titles = { inbox: "Inbox", stats: "My stats", leads: "Leads", appointments: "Appointments", followups: "Follow-ups", settings: "Company setup" };
+        document.querySelectorAll("[data-view]").forEach(button => button.classList.toggle("active", button.dataset.view === view));
+        document.querySelector(".dashboard-heading .dashboard-title").textContent = titles[view] || "Inbox";
+        if (view === "inbox") {
+          renderInbox();
+          return;
+        }
+        if (view === "stats") {
+          renderStats();
+          return;
+        }
+        if (view === "leads") {
+          renderLeads();
+          return;
+        }
+        if (view === "appointments") {
+          renderAppointments();
+          return;
+        }
+        if (view === "followups") {
+          renderFollowups();
+          return;
+        }
+        if (view === "settings") renderSettings();
+      }
+
+      async function openDashboard() {
+        if (!cloudUserId || !profile) {
+          try {
+            const restored = await restoreCloudSession();
+            if (!restored) {
+              startGuestDemo();
+              demoModal.showModal();
+              renderView("inbox");
+              return;
+            }
+          } catch (reason) {
+            startGuestDemo();
+            demoModal.showModal();
+            renderView("inbox");
+            return;
+          }
+        }
+        demoModal.showModal();
+        renderView("inbox");
+      }
+
+      function openAuth(mode) {
+        const signup = mode === "signup";
+        document.getElementById("auth-title").textContent = signup ? "Sign up" : "Log in";
+        document.getElementById("auth-heading").textContent = signup ? "Create your demo profile" : "Welcome back";
+        document.getElementById("auth-copy").textContent = signup
+          ? "Create a secure account to save your demo messages and stats in the cloud."
+          : "Sign in with your Supabase account.";
+        document.getElementById("name-field").hidden = !signup;
+        document.getElementById("auth-name").required = signup;
+        document.getElementById("auth-password").autocomplete = signup ? "new-password" : "current-password";
+        document.getElementById("auth-submit").textContent = signup ? "Create profile" : "Sign in";
+        document.getElementById("auth-result").style.display = "none";
+        document.getElementById("auth-error").style.display = "none";
+        document.getElementById("auth-form").reset();
+        const rememberedEmail = localStorage.getItem(rememberedEmailKey);
+        document.getElementById("auth-email").value = rememberedEmail || "";
+        document.getElementById("remember-me").checked = Boolean(rememberedEmail);
+        authModal.showModal();
+      }
+
+      function resetDemoData() {
+        accountData = cloneSampleData();
+        activeConversation = 0;
+        inboxQuery = "";
+        saveData();
+        document.getElementById("scenario-select").value = "plumbing-leak";
+        document.querySelector('[data-view="inbox"]').click();
+      }
+
+      document.querySelectorAll("a[href='#status']").forEach(link => {
+        link.addEventListener("click", event => {
+          if (link.textContent.includes("demo") || link.textContent.includes("dashboard")) {
+            event.preventDefault();
+            openDashboard();
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-close]").forEach(button => {
+        button.addEventListener("click", () => document.getElementById(button.dataset.close).close());
+      });
+
+      document.querySelectorAll("[data-view]").forEach(button => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("[data-view]").forEach(item => item.classList.remove("active"));
+          button.classList.add("active");
+          renderView(button.dataset.view);
+        });
+      });
+
+      document.querySelectorAll("[data-auth]").forEach(button => {
+        button.addEventListener("click", () => openAuth(button.dataset.auth));
+      });
+
+      document.getElementById("load-scenario").addEventListener("click", () => {
+        const key = document.getElementById("scenario-select").value;
+        const scenario = scenarios[key];
+        const existingIndex = accountData.conversations.findIndex(conversation => conversation.scenarioKey === key);
+        const conversation = {
+          ...JSON.parse(JSON.stringify(scenario.conversation)),
+          id: existingIndex >= 0 ? accountData.conversations[existingIndex].id : createId(),
+          scenarioKey: key
+        };
+        if (existingIndex >= 0) accountData.conversations.splice(existingIndex, 1, conversation);
+        else accountData.conversations.unshift(conversation);
+        activeConversation = existingIndex >= 0 ? existingIndex : 0;
+        inboxQuery = "";
+        saveData();
+        document.querySelector('[data-view="inbox"]').click();
+      });
+
+      document.getElementById("reset-demo").addEventListener("click", resetDemoData);
+
+      document.getElementById("auth-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const signup = document.getElementById("auth-title").textContent === "Sign up";
+        const email = document.getElementById("auth-email").value.trim().toLowerCase();
+        const password = document.getElementById("auth-password").value;
+        const remember = document.getElementById("remember-me").checked;
+        const error = document.getElementById("auth-error");
+        const result = document.getElementById("auth-result");
+        const submit = document.getElementById("auth-submit");
+        submit.disabled = true;
+        error.style.display = "none";
+        result.style.display = "none";
+        try {
+          rememberSession = remember;
+          if (remember) {
+            localStorage.setItem(rememberSessionKey, "true");
+            localStorage.setItem(rememberedEmailKey, email);
+          } else {
+            localStorage.removeItem(rememberSessionKey);
+            localStorage.removeItem(rememberedEmailKey);
+          }
+          if (signup) {
+            const company = document.getElementById("auth-name").value.trim();
+            const { data, error: signUpError } = await supabaseClient.auth.signUp({
+              email,
+              password,
+              options: { data: { company } }
+            });
+            if (signUpError) throw signUpError;
+            if (!data.session?.user) {
+              result.textContent = "Check your email to confirm your account, then log in.";
+              result.style.display = "block";
+              return;
+            }
+            await loadCloudProfile(data.session.user);
+          } else {
+            const { data, error: signInError } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (signInError) throw signInError;
+            await loadCloudProfile(data.user);
+          }
+          authModal.close();
+          demoModal.showModal();
+          renderView("inbox");
+        } catch (reason) {
+          error.textContent = reason instanceof Error ? reason.message : "Could not open this demo profile.";
+          error.style.display = "block";
+        } finally {
+          submit.disabled = false;
+        }
+      });
+
+      document.getElementById("signout-button").addEventListener("click", async () => {
+        try {
+          const { error } = await supabaseClient.auth.signOut();
+          if (error) throw error;
+          activeEmail = null;
+          cloudUserId = null;
+          isGuestDemo = false;
+          profile = null;
+          accountData = null;
+          localStorage.removeItem(rememberSessionKey);
+          localStorage.removeItem(rememberedEmailKey);
+          demoModal.close();
+          updateProfileBar();
+          setCloudSaveStatus("");
+        } catch (reason) {
+          setCloudSaveStatus(reason instanceof Error ? `Could not sign out: ${reason.message}` : "Could not sign out.", true);
+        }
+      });
+
+      updateProfileBar();
+      refreshHomepageAIStatus();
+      restoreCloudSession()
+        .then(restored => {
+          if (restored) renderInbox();
+        })
+        .catch(reason => {
+          const message = reason instanceof Error ? reason.message : "Could not restore your cloud session.";
+          setCloudSaveStatus(message, true);
+        });
+    </script>
+  
+</body></html>
